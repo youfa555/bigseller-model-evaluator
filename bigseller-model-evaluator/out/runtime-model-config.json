@@ -4,14 +4,14 @@
   "baseUrl": "https://integrate.api.nvidia.com/v1/",
   "task": "bigseller-title-optimization",
   "promptVersion": "bigseller-fusion-v1-title-prompt",
-  "updatedAt": "2026-11-30T11:32:07.809Z",
-  "sourceRankingUpdatedAt": "2026-11-30T11:32:07.809Z",
+  "updatedAt": "2026-12-07T11:39:14.524Z",
+  "sourceRankingUpdatedAt": "2026-12-07T11:39:14.524Z",
   "winner": "nvidia/nemotron-3.5-bolt-e4b",
   "fallbacks": [
     "poolside/laguna-xs-2.1",
-    "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "nvidia/riva-translate-4b-instruct-v2",
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-    "stepfun-ai/step-5-preview"
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
   ],
   "runtimeConstraints": {
     "maxRuntimeLatencyMs": 6000,
@@ -28,15 +28,15 @@
   "runtimeEligibleModels": [
     "nvidia/nemotron-3.5-bolt-e4b",
     "poolside/laguna-xs-2.1",
-    "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "nvidia/riva-translate-4b-instruct-v2",
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-    "stepfun-ai/step-5-preview"
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
   ],
   "models": [
     "nvidia/nemotron-3.5-bolt-e4b",
     "poolside/laguna-xs-2.1",
-    "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "nvidia/riva-translate-4b-instruct-v2",
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-    "stepfun-ai/step-5-preview"
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
   ]
 }
