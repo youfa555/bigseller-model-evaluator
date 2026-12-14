@@ -2,75 +2,29 @@
   "schemaVersion": 1,
   "provider": "nvidia",
   "task": "bigseller-title-optimization",
-  "updatedAt": "2026-12-07T11:39:14.524Z",
-  "winner": "nvidia/nemotron-3.5-bolt-e4b",
+  "updatedAt": "2026-12-14T17:28:33.979Z",
+  "winner": "poolside/laguna-xs-2.1",
   "aggregation": {
     "runCount": 3,
     "sourceFiles": [
-      "/home/runner/work/bigseller-model-evaluator/bigseller-model-evaluator/bigseller-model-evaluator/out/stable-runs/round-1-20261207-105717-model-ranking.json",
-      "/home/runner/work/bigseller-model-evaluator/bigseller-model-evaluator/bigseller-model-evaluator/out/stable-runs/round-2-20261207-111055-model-ranking.json",
-      "/home/runner/work/bigseller-model-evaluator/bigseller-model-evaluator/bigseller-model-evaluator/out/stable-runs/round-3-20261207-112357-model-ranking.json"
+      "/home/runner/work/bigseller-model-evaluator/bigseller-model-evaluator/bigseller-model-evaluator/out/stable-runs/round-1-20261214-164939-model-ranking.json",
+      "/home/runner/work/bigseller-model-evaluator/bigseller-model-evaluator/bigseller-model-evaluator/out/stable-runs/round-2-20261214-170214-model-ranking.json",
+      "/home/runner/work/bigseller-model-evaluator/bigseller-model-evaluator/bigseller-model-evaluator/out/stable-runs/round-3-20261214-171621-model-ranking.json"
     ],
     "minStableRuntimeEligibleRate": 0.5,
     "sourceUpdatedAt": [
-      "2026-12-07T11:09:55.839Z",
-      "2026-12-07T11:22:57.691Z",
-      "2026-12-07T11:39:14.431Z"
+      "2026-12-14T17:01:14.521Z",
+      "2026-12-14T17:15:21.723Z",
+      "2026-12-14T17:28:33.895Z"
     ]
   },
   "totals": {
-    "models": 17,
-    "runtimeEligibleModels": 5,
-    "requestFailures": 107,
-    "timeoutFailures": 68
+    "models": 18,
+    "runtimeEligibleModels": 4,
+    "requestFailures": 114,
+    "timeoutFailures": 60
   },
   "models": [
-    {
-      "id": "nvidia/nemotron-3.5-bolt-e4b",
-      "finalScore": 55,
-      "avgQuality": 57,
-      "hardPassRate": 0,
-      "successRate": 1,
-      "runtimeEligibleRate": 1,
-      "runtimeEligible": true,
-      "runtimeRejectionReasons": [],
-      "appearances": 3,
-      "runs": [
-        {
-          "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
-          "finalScore": 52,
-          "avgQuality": 56,
-          "hardPassRate": 0,
-          "successRate": 1,
-          "avgLatencyMs": 422,
-          "maxLatencyMs": 480,
-          "runtimeEligible": true
-        },
-        {
-          "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
-          "finalScore": 53,
-          "avgQuality": 57,
-          "hardPassRate": 0,
-          "successRate": 1,
-          "avgLatencyMs": 423,
-          "maxLatencyMs": 492,
-          "runtimeEligible": true
-        },
-        {
-          "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
-          "finalScore": 53,
-          "avgQuality": 57,
-          "hardPassRate": 0,
-          "successRate": 1,
-          "avgLatencyMs": 435,
-          "maxLatencyMs": 501,
-          "runtimeEligible": true
-        }
-      ]
-    },
     {
       "id": "poolside/laguna-xs-2.1",
       "finalScore": 55,
@@ -84,35 +38,35 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 53,
           "avgQuality": 57,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 697,
-          "maxLatencyMs": 1895,
+          "avgLatencyMs": 1047,
+          "maxLatencyMs": 3275,
           "runtimeEligible": true
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
           "finalScore": 52,
           "avgQuality": 56,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 697,
-          "maxLatencyMs": 1190,
+          "avgLatencyMs": 1386,
+          "maxLatencyMs": 4677,
           "runtimeEligible": true
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
-          "finalScore": 52,
-          "avgQuality": 57,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 54,
+          "avgQuality": 59,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1183,
-          "maxLatencyMs": 7379,
+          "avgLatencyMs": 655,
+          "maxLatencyMs": 870,
           "runtimeEligible": true
         }
       ]
@@ -130,35 +84,35 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 14,
           "avgQuality": 5,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1295,
-          "maxLatencyMs": 2489,
+          "avgLatencyMs": 682,
+          "maxLatencyMs": 742,
           "runtimeEligible": true
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
           "finalScore": 14,
           "avgQuality": 5,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1428,
-          "maxLatencyMs": 2456,
+          "avgLatencyMs": 669,
+          "maxLatencyMs": 746,
           "runtimeEligible": true
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
-          "finalScore": 13,
-          "avgQuality": 4,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 14,
+          "avgQuality": 5,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1249,
-          "maxLatencyMs": 2638,
+          "avgLatencyMs": 662,
+          "maxLatencyMs": 776,
           "runtimeEligible": true
         }
       ]
@@ -176,41 +130,41 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 10,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1866,
-          "maxLatencyMs": 3797,
+          "avgLatencyMs": 1619,
+          "maxLatencyMs": 2124,
           "runtimeEligible": true
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
           "finalScore": 10,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1419,
-          "maxLatencyMs": 1944,
+          "avgLatencyMs": 2030,
+          "maxLatencyMs": 5304,
           "runtimeEligible": true
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
           "finalScore": 10,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1361,
-          "maxLatencyMs": 1691,
+          "avgLatencyMs": 1862,
+          "maxLatencyMs": 2374,
           "runtimeEligible": true
         }
       ]
     },
     {
-      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "id": "z-ai/glm-5.3-flash",
       "finalScore": 14,
       "avgQuality": 0,
       "hardPassRate": 0,
@@ -222,189 +176,289 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
-          "finalScore": 10,
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
+          "finalScore": 9,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 2016,
-          "maxLatencyMs": 6493,
+          "avgLatencyMs": 3057,
+          "maxLatencyMs": 7180,
           "runtimeEligible": true
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
           "finalScore": 10,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1723,
-          "maxLatencyMs": 6592,
+          "avgLatencyMs": 2663,
+          "maxLatencyMs": 4702,
           "runtimeEligible": true
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
           "finalScore": 10,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1314,
-          "maxLatencyMs": 2507,
+          "avgLatencyMs": 2220,
+          "maxLatencyMs": 6443,
           "runtimeEligible": true
         }
       ]
     },
     {
       "id": "nvidia/ising-calibration-1.5-31b",
-      "finalScore": 51,
-      "avgQuality": 55,
+      "finalScore": 58,
+      "avgQuality": 78,
       "hardPassRate": 0,
-      "successRate": 0.949,
-      "runtimeEligibleRate": 0.667,
-      "runtimeEligible": false,
-      "runtimeRejectionReasons": [
-        "max latency 13304ms > 8000ms"
-      ],
-      "appearances": 3,
-      "runs": [
-        {
-          "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
-          "finalScore": 51,
-          "avgQuality": 55,
-          "hardPassRate": 0,
-          "successRate": 1,
-          "avgLatencyMs": 1084,
-          "maxLatencyMs": 2799,
-          "runtimeEligible": true
-        },
-        {
-          "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
-          "finalScore": 52,
-          "avgQuality": 56,
-          "hardPassRate": 0,
-          "successRate": 1,
-          "avgLatencyMs": 1184,
-          "maxLatencyMs": 1957,
-          "runtimeEligible": true
-        },
-        {
-          "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
-          "finalScore": 50,
-          "avgQuality": 55,
-          "hardPassRate": 0,
-          "successRate": 0.846,
-          "avgLatencyMs": 5265,
-          "maxLatencyMs": 13304,
-          "runtimeEligible": false
-        }
-      ]
-    },
-    {
-      "id": "nvidia/nemotron-3-ultra-550b-a55b",
-      "finalScore": 11,
-      "avgQuality": 0,
-      "hardPassRate": 0,
-      "successRate": 0.949,
-      "runtimeEligibleRate": 0.667,
-      "runtimeEligible": false,
-      "runtimeRejectionReasons": [
-        "max latency 12290ms > 8000ms"
-      ],
-      "appearances": 3,
-      "runs": [
-        {
-          "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
-          "finalScore": 9,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 0.923,
-          "avgLatencyMs": 4334,
-          "maxLatencyMs": 6702,
-          "runtimeEligible": true
-        },
-        {
-          "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
-          "finalScore": 9,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 0.923,
-          "avgLatencyMs": 3833,
-          "maxLatencyMs": 5693,
-          "runtimeEligible": true
-        },
-        {
-          "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
-          "finalScore": 9,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 1,
-          "avgLatencyMs": 4728,
-          "maxLatencyMs": 12290,
-          "runtimeEligible": false
-        }
-      ]
-    },
-    {
-      "id": "thinkingmachines/inkling-2-small",
-      "finalScore": 5,
-      "avgQuality": 0,
-      "hardPassRate": 0,
-      "successRate": 0.692,
+      "successRate": 0.026,
       "runtimeEligibleRate": 0,
       "runtimeEligible": false,
       "runtimeRejectionReasons": [
-        "avg latency 8564ms > 6000ms",
-        "max latency 13552ms > 8000ms",
-        "success rate 0.692 < 0.8",
-        "timeout failure rate 0.308 > 0.1",
+        "avg latency 9617ms > 6000ms",
+        "max latency 9617ms > 8000ms",
+        "success rate 0.026 < 0.8",
+        "timeout failure rate 0.256 > 0.1",
         "runtime eligible rate 0.000 < 0.5"
       ],
       "appearances": 3,
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
-          "finalScore": 7,
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
+          "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
-          "successRate": 0.692,
-          "avgLatencyMs": 7393,
-          "maxLatencyMs": 13552,
+          "successRate": 0,
+          "avgLatencyMs": 0,
+          "maxLatencyMs": 0,
           "runtimeEligible": false
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
-          "finalScore": 6,
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
+          "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
-          "successRate": 0.692,
-          "avgLatencyMs": 9377,
-          "maxLatencyMs": 12752,
+          "successRate": 0,
+          "avgLatencyMs": 0,
+          "maxLatencyMs": 0,
           "runtimeEligible": false
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
-          "finalScore": 6,
-          "avgQuality": 0,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 62,
+          "avgQuality": 78,
           "hardPassRate": 0,
-          "successRate": 0.692,
-          "avgLatencyMs": 8923,
-          "maxLatencyMs": 13071,
+          "successRate": 0.077,
+          "avgLatencyMs": 9617,
+          "maxLatencyMs": 9617,
           "runtimeEligible": false
         }
       ]
     },
     {
-      "id": "mistralai/mistral-large-4-1t-a52b",
+      "id": "thinkingmachines/inkling-2-mini",
+      "finalScore": 12,
+      "avgQuality": 0,
+      "hardPassRate": 0,
+      "successRate": 1,
+      "runtimeEligibleRate": 0.667,
+      "runtimeEligible": false,
+      "runtimeRejectionReasons": [
+        "max latency 11018ms > 8000ms"
+      ],
+      "appearances": 3,
+      "runs": [
+        {
+          "runIndex": 1,
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
+          "finalScore": 10,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 1,
+          "avgLatencyMs": 1516,
+          "maxLatencyMs": 3925,
+          "runtimeEligible": true
+        },
+        {
+          "runIndex": 2,
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
+          "finalScore": 10,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 1,
+          "avgLatencyMs": 2235,
+          "maxLatencyMs": 11018,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 3,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 10,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 1,
+          "avgLatencyMs": 919,
+          "maxLatencyMs": 1768,
+          "runtimeEligible": true
+        }
+      ]
+    },
+    {
+      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "finalScore": 12,
+      "avgQuality": 0,
+      "hardPassRate": 0,
+      "successRate": 1,
+      "runtimeEligibleRate": 0.667,
+      "runtimeEligible": false,
+      "runtimeRejectionReasons": [
+        "max latency 9638ms > 8000ms"
+      ],
+      "appearances": 3,
+      "runs": [
+        {
+          "runIndex": 1,
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
+          "finalScore": 10,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 1,
+          "avgLatencyMs": 1394,
+          "maxLatencyMs": 1967,
+          "runtimeEligible": true
+        },
+        {
+          "runIndex": 2,
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
+          "finalScore": 10,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 1,
+          "avgLatencyMs": 1914,
+          "maxLatencyMs": 9638,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 3,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 10,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 1,
+          "avgLatencyMs": 1557,
+          "maxLatencyMs": 4044,
+          "runtimeEligible": true
+        }
+      ]
+    },
+    {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "finalScore": 9,
+      "avgQuality": 0,
+      "hardPassRate": 0,
+      "successRate": 0.974,
+      "runtimeEligibleRate": 0.333,
+      "runtimeEligible": false,
+      "runtimeRejectionReasons": [
+        "max latency 10284ms > 8000ms",
+        "runtime eligible rate 0.333 < 0.5"
+      ],
+      "appearances": 3,
+      "runs": [
+        {
+          "runIndex": 1,
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
+          "finalScore": 9,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 1,
+          "avgLatencyMs": 5500,
+          "maxLatencyMs": 8412,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 2,
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
+          "finalScore": 8,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0.923,
+          "avgLatencyMs": 6730,
+          "maxLatencyMs": 10284,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 3,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 9,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 1,
+          "avgLatencyMs": 5184,
+          "maxLatencyMs": 7821,
+          "runtimeEligible": true
+        }
+      ]
+    },
+    {
+      "id": "minimaxai/minimax-m3.1-flash",
+      "finalScore": 4,
+      "avgQuality": 0,
+      "hardPassRate": 0,
+      "successRate": 0.487,
+      "runtimeEligibleRate": 0,
+      "runtimeEligible": false,
+      "runtimeRejectionReasons": [
+        "avg latency 6798ms > 6000ms",
+        "max latency 12633ms > 8000ms",
+        "success rate 0.487 < 0.8",
+        "runtime eligible rate 0.000 < 0.5"
+      ],
+      "appearances": 3,
+      "runs": [
+        {
+          "runIndex": 1,
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
+          "finalScore": 3,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0.077,
+          "avgLatencyMs": 8449,
+          "maxLatencyMs": 8449,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 2,
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
+          "finalScore": 8,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0.769,
+          "avgLatencyMs": 5205,
+          "maxLatencyMs": 10426,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 3,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 7,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0.615,
+          "avgLatencyMs": 6739,
+          "maxLatencyMs": 12633,
+          "runtimeEligible": false
+        }
+      ]
+    },
+    {
+      "id": "thinkingmachines/inkling-2-small",
       "finalScore": 3,
       "avgQuality": 0,
       "hardPassRate": 0,
@@ -412,155 +466,51 @@
       "runtimeEligibleRate": 0,
       "runtimeEligible": false,
       "runtimeRejectionReasons": [
-        "avg latency 9770ms > 6000ms",
-        "max latency 14238ms > 8000ms",
+        "avg latency 10537ms > 6000ms",
+        "max latency 14259ms > 8000ms",
         "success rate 0.256 < 0.8",
-        "timeout failure rate 0.436 > 0.1",
+        "timeout failure rate 0.410 > 0.1",
         "runtime eligible rate 0.000 < 0.5"
       ],
       "appearances": 3,
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
-          "finalScore": 5,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 0.385,
-          "avgLatencyMs": 9226,
-          "maxLatencyMs": 14238,
-          "runtimeEligible": false
-        },
-        {
-          "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 3,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 0.077,
-          "avgLatencyMs": 10005,
-          "maxLatencyMs": 10005,
-          "runtimeEligible": false
-        },
-        {
-          "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
-          "finalScore": 4,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 0.308,
-          "avgLatencyMs": 10078,
-          "maxLatencyMs": 13116,
-          "runtimeEligible": false
-        }
-      ]
-    },
-    {
-      "id": "stepfun-ai/step-5-preview",
-      "finalScore": 3,
-      "avgQuality": 0,
-      "hardPassRate": 0,
-      "successRate": 0.154,
-      "runtimeEligibleRate": 0,
-      "runtimeEligible": false,
-      "runtimeRejectionReasons": [
-        "avg latency 13615ms > 6000ms",
-        "max latency 14841ms > 8000ms",
-        "success rate 0.154 < 0.8",
-        "timeout failure rate 0.282 > 0.1",
-        "runtime eligible rate 0.000 < 0.5"
-      ],
-      "appearances": 3,
-      "runs": [
-        {
-          "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
-          "finalScore": 0,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 0,
-          "avgLatencyMs": 0,
-          "maxLatencyMs": 0,
+          "avgLatencyMs": 11678,
+          "maxLatencyMs": 11678,
           "runtimeEligible": false
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
-          "finalScore": 2,
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
+          "finalScore": 6,
           "avgQuality": 0,
           "hardPassRate": 0,
-          "successRate": 0.077,
-          "avgLatencyMs": 14043,
-          "maxLatencyMs": 14043,
+          "successRate": 0.538,
+          "avgLatencyMs": 9132,
+          "maxLatencyMs": 12407,
           "runtimeEligible": false
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
-          "finalScore": 4,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 3,
           "avgQuality": 0,
           "hardPassRate": 0,
-          "successRate": 0.385,
-          "avgLatencyMs": 13186,
-          "maxLatencyMs": 14841,
+          "successRate": 0.154,
+          "avgLatencyMs": 10800,
+          "maxLatencyMs": 14259,
           "runtimeEligible": false
         }
       ]
     },
     {
       "id": "moonshotai/kimi-k3.1-pro",
-      "finalScore": 2,
-      "avgQuality": 0,
-      "hardPassRate": 0,
-      "successRate": 0,
-      "runtimeEligibleRate": 0,
-      "runtimeEligible": false,
-      "runtimeRejectionReasons": [
-        "avg latency 0ms > 6000ms",
-        "max latency 0ms > 8000ms",
-        "success rate 0.000 < 0.8",
-        "timeout failure rate 0.154 > 0.1",
-        "runtime eligible rate 0.000 < 0.5"
-      ],
-      "appearances": 3,
-      "runs": [
-        {
-          "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
-          "finalScore": 0,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 0,
-          "avgLatencyMs": 0,
-          "maxLatencyMs": 0,
-          "runtimeEligible": false
-        },
-        {
-          "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
-          "finalScore": 0,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 0,
-          "avgLatencyMs": 0,
-          "maxLatencyMs": 0,
-          "runtimeEligible": false
-        },
-        {
-          "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
-          "finalScore": 0,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 0,
-          "avgLatencyMs": 0,
-          "maxLatencyMs": 0,
-          "runtimeEligible": false
-        }
-      ]
-    },
-    {
-      "id": "z-ai/glm-5.3-flash",
       "finalScore": 2,
       "avgQuality": 0,
       "hardPassRate": 0,
@@ -578,7 +528,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -589,7 +539,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -600,7 +550,58 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 0,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0,
+          "avgLatencyMs": 0,
+          "maxLatencyMs": 0,
+          "runtimeEligible": false
+        }
+      ]
+    },
+    {
+      "id": "nvidia/nemotron-3.5-bolt-e4b",
+      "finalScore": 2,
+      "avgQuality": 0,
+      "hardPassRate": 0,
+      "successRate": 0,
+      "runtimeEligibleRate": 0,
+      "runtimeEligible": false,
+      "runtimeRejectionReasons": [
+        "avg latency 0ms > 6000ms",
+        "max latency 0ms > 8000ms",
+        "success rate 0.000 < 0.8",
+        "runtime eligible rate 0.000 < 0.5"
+      ],
+      "appearances": 3,
+      "runs": [
+        {
+          "runIndex": 1,
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
+          "finalScore": 0,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0,
+          "avgLatencyMs": 0,
+          "maxLatencyMs": 0,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 2,
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
+          "finalScore": 0,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0,
+          "avgLatencyMs": 0,
+          "maxLatencyMs": 0,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 3,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -629,7 +630,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -640,7 +641,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -651,7 +652,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -680,7 +681,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -691,7 +692,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -702,7 +703,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -731,7 +732,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -742,7 +743,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -753,7 +754,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -782,7 +783,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -793,7 +794,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -804,7 +805,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -816,17 +817,17 @@
       ]
     },
     {
-      "id": "minimaxai/minimax-m3.1-flash",
+      "id": "stepfun-ai/step-5-preview",
       "finalScore": 2,
       "avgQuality": 0,
       "hardPassRate": 0,
-      "successRate": 0.026,
+      "successRate": 0,
       "runtimeEligibleRate": 0,
       "runtimeEligible": false,
       "runtimeRejectionReasons": [
-        "avg latency 9836ms > 6000ms",
-        "max latency 9836ms > 8000ms",
-        "success rate 0.026 < 0.8",
+        "avg latency 0ms > 6000ms",
+        "max latency 0ms > 8000ms",
+        "success rate 0.000 < 0.8",
         "timeout failure rate 0.231 > 0.1",
         "runtime eligible rate 0.000 < 0.5"
       ],
@@ -834,7 +835,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -845,24 +846,76 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
-          "finalScore": 3,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 0.077,
-          "avgLatencyMs": 9836,
-          "maxLatencyMs": 9836,
-          "runtimeEligible": false
-        },
-        {
-          "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 0,
           "avgLatencyMs": 0,
           "maxLatencyMs": 0,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 3,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 0,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0,
+          "avgLatencyMs": 0,
+          "maxLatencyMs": 0,
+          "runtimeEligible": false
+        }
+      ]
+    },
+    {
+      "id": "mistralai/mistral-large-4-1t-a52b",
+      "finalScore": 2,
+      "avgQuality": 0,
+      "hardPassRate": 0,
+      "successRate": 0.077,
+      "runtimeEligibleRate": 0,
+      "runtimeEligible": false,
+      "runtimeRejectionReasons": [
+        "avg latency 12378ms > 6000ms",
+        "max latency 14834ms > 8000ms",
+        "success rate 0.077 < 0.8",
+        "timeout failure rate 0.333 > 0.1",
+        "runtime eligible rate 0.000 < 0.5"
+      ],
+      "appearances": 3,
+      "runs": [
+        {
+          "runIndex": 1,
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
+          "finalScore": 3,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0.154,
+          "avgLatencyMs": 9922,
+          "maxLatencyMs": 10919,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 2,
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
+          "finalScore": 0,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0,
+          "avgLatencyMs": 0,
+          "maxLatencyMs": 0,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 3,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 2,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0.077,
+          "avgLatencyMs": 14834,
+          "maxLatencyMs": 14834,
           "runtimeEligible": false
         }
       ]

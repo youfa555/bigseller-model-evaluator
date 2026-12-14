@@ -4,13 +4,12 @@
   "baseUrl": "https://integrate.api.nvidia.com/v1/",
   "task": "bigseller-title-optimization",
   "promptVersion": "bigseller-fusion-v1-title-prompt",
-  "updatedAt": "2026-12-07T11:39:14.524Z",
-  "winner": "nvidia/nemotron-3.5-bolt-e4b",
+  "updatedAt": "2026-12-14T17:28:33.979Z",
+  "winner": "poolside/laguna-xs-2.1",
   "fallbacks": [
-    "poolside/laguna-xs-2.1",
     "nvidia/riva-translate-4b-instruct-v2",
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-    "nvidia/nemotron-3.5-lightning-30b-a3b"
+    "z-ai/glm-5.3-flash"
   ],
   "scoring": {
     "titleMin": 35,
@@ -27,55 +26,60 @@
   },
   "runtimeSelection": {
     "selectedPolicy": "runtime-eligible-quality-warning",
-    "eligibleCount": 5,
+    "eligibleCount": 4,
     "qualityEligibleCount": 0,
     "models": [
-      "nvidia/nemotron-3.5-bolt-e4b",
       "poolside/laguna-xs-2.1",
       "nvidia/riva-translate-4b-instruct-v2",
       "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-      "nvidia/nemotron-3.5-lightning-30b-a3b"
+      "z-ai/glm-5.3-flash"
     ],
     "excludedModels": [
       {
         "id": "nvidia/ising-calibration-1.5-31b",
         "reasons": [
-          "max latency 13304ms > 8000ms"
+          "avg latency 9617ms > 6000ms",
+          "max latency 9617ms > 8000ms",
+          "success rate 0.026 < 0.8",
+          "timeout failure rate 0.256 > 0.1",
+          "runtime eligible rate 0.000 < 0.5"
+        ]
+      },
+      {
+        "id": "thinkingmachines/inkling-2-mini",
+        "reasons": [
+          "max latency 11018ms > 8000ms"
+        ]
+      },
+      {
+        "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "reasons": [
+          "max latency 9638ms > 8000ms"
         ]
       },
       {
         "id": "nvidia/nemotron-3-ultra-550b-a55b",
         "reasons": [
-          "max latency 12290ms > 8000ms"
+          "max latency 10284ms > 8000ms",
+          "runtime eligible rate 0.333 < 0.5"
+        ]
+      },
+      {
+        "id": "minimaxai/minimax-m3.1-flash",
+        "reasons": [
+          "avg latency 6798ms > 6000ms",
+          "max latency 12633ms > 8000ms",
+          "success rate 0.487 < 0.8",
+          "runtime eligible rate 0.000 < 0.5"
         ]
       },
       {
         "id": "thinkingmachines/inkling-2-small",
         "reasons": [
-          "avg latency 8564ms > 6000ms",
-          "max latency 13552ms > 8000ms",
-          "success rate 0.692 < 0.8",
-          "timeout failure rate 0.308 > 0.1",
-          "runtime eligible rate 0.000 < 0.5"
-        ]
-      },
-      {
-        "id": "mistralai/mistral-large-4-1t-a52b",
-        "reasons": [
-          "avg latency 9770ms > 6000ms",
-          "max latency 14238ms > 8000ms",
+          "avg latency 10537ms > 6000ms",
+          "max latency 14259ms > 8000ms",
           "success rate 0.256 < 0.8",
-          "timeout failure rate 0.436 > 0.1",
-          "runtime eligible rate 0.000 < 0.5"
-        ]
-      },
-      {
-        "id": "stepfun-ai/step-5-preview",
-        "reasons": [
-          "avg latency 13615ms > 6000ms",
-          "max latency 14841ms > 8000ms",
-          "success rate 0.154 < 0.8",
-          "timeout failure rate 0.282 > 0.1",
+          "timeout failure rate 0.410 > 0.1",
           "runtime eligible rate 0.000 < 0.5"
         ]
       },
@@ -85,17 +89,16 @@
           "avg latency 0ms > 6000ms",
           "max latency 0ms > 8000ms",
           "success rate 0.000 < 0.8",
-          "timeout failure rate 0.154 > 0.1",
+          "timeout failure rate 0.231 > 0.1",
           "runtime eligible rate 0.000 < 0.5"
         ]
       },
       {
-        "id": "z-ai/glm-5.3-flash",
+        "id": "nvidia/nemotron-3.5-bolt-e4b",
         "reasons": [
           "avg latency 0ms > 6000ms",
           "max latency 0ms > 8000ms",
           "success rate 0.000 < 0.8",
-          "timeout failure rate 0.231 > 0.1",
           "runtime eligible rate 0.000 < 0.5"
         ]
       },
@@ -136,12 +139,22 @@
         ]
       },
       {
-        "id": "minimaxai/minimax-m3.1-flash",
+        "id": "stepfun-ai/step-5-preview",
         "reasons": [
-          "avg latency 9836ms > 6000ms",
-          "max latency 9836ms > 8000ms",
-          "success rate 0.026 < 0.8",
+          "avg latency 0ms > 6000ms",
+          "max latency 0ms > 8000ms",
+          "success rate 0.000 < 0.8",
           "timeout failure rate 0.231 > 0.1",
+          "runtime eligible rate 0.000 < 0.5"
+        ]
+      },
+      {
+        "id": "mistralai/mistral-large-4-1t-a52b",
+        "reasons": [
+          "avg latency 12378ms > 6000ms",
+          "max latency 14834ms > 8000ms",
+          "success rate 0.077 < 0.8",
+          "timeout failure rate 0.333 > 0.1",
           "runtime eligible rate 0.000 < 0.5"
         ]
       }
@@ -150,76 +163,18 @@
   "aggregation": {
     "runCount": 3,
     "sourceFiles": [
-      "/home/runner/work/bigseller-model-evaluator/bigseller-model-evaluator/bigseller-model-evaluator/out/stable-runs/round-1-20261207-105717-model-ranking.json",
-      "/home/runner/work/bigseller-model-evaluator/bigseller-model-evaluator/bigseller-model-evaluator/out/stable-runs/round-2-20261207-111055-model-ranking.json",
-      "/home/runner/work/bigseller-model-evaluator/bigseller-model-evaluator/bigseller-model-evaluator/out/stable-runs/round-3-20261207-112357-model-ranking.json"
+      "/home/runner/work/bigseller-model-evaluator/bigseller-model-evaluator/bigseller-model-evaluator/out/stable-runs/round-1-20261214-164939-model-ranking.json",
+      "/home/runner/work/bigseller-model-evaluator/bigseller-model-evaluator/bigseller-model-evaluator/out/stable-runs/round-2-20261214-170214-model-ranking.json",
+      "/home/runner/work/bigseller-model-evaluator/bigseller-model-evaluator/bigseller-model-evaluator/out/stable-runs/round-3-20261214-171621-model-ranking.json"
     ],
     "minStableRuntimeEligibleRate": 0.5,
     "sourceUpdatedAt": [
-      "2026-12-07T11:09:55.839Z",
-      "2026-12-07T11:22:57.691Z",
-      "2026-12-07T11:39:14.431Z"
+      "2026-12-14T17:01:14.521Z",
+      "2026-12-14T17:15:21.723Z",
+      "2026-12-14T17:28:33.895Z"
     ]
   },
   "models": [
-    {
-      "id": "nvidia/nemotron-3.5-bolt-e4b",
-      "finalScore": 55,
-      "avgQuality": 57,
-      "hardPassRate": 0,
-      "successRate": 1,
-      "requestFailureRate": 0,
-      "timeoutFailureRate": 0,
-      "avgLatencyMs": 427,
-      "maxLatencyMs": 501,
-      "latencyPass": true,
-      "runtimeEligible": true,
-      "runtimeRejectionReasons": [],
-      "tested": 39,
-      "successCount": 39,
-      "requestFailureCount": 0,
-      "timeoutFailureCount": 0,
-      "skippedCount": 0,
-      "appearances": 3,
-      "appearanceRate": 1,
-      "runtimeEligibleRate": 1,
-      "qualityEligibleRate": 0,
-      "runs": [
-        {
-          "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
-          "finalScore": 52,
-          "avgQuality": 56,
-          "hardPassRate": 0,
-          "successRate": 1,
-          "avgLatencyMs": 422,
-          "maxLatencyMs": 480,
-          "runtimeEligible": true
-        },
-        {
-          "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
-          "finalScore": 53,
-          "avgQuality": 57,
-          "hardPassRate": 0,
-          "successRate": 1,
-          "avgLatencyMs": 423,
-          "maxLatencyMs": 492,
-          "runtimeEligible": true
-        },
-        {
-          "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
-          "finalScore": 53,
-          "avgQuality": 57,
-          "hardPassRate": 0,
-          "successRate": 1,
-          "avgLatencyMs": 435,
-          "maxLatencyMs": 501,
-          "runtimeEligible": true
-        }
-      ]
-    },
     {
       "id": "poolside/laguna-xs-2.1",
       "finalScore": 55,
@@ -228,8 +183,8 @@
       "successRate": 1,
       "requestFailureRate": 0,
       "timeoutFailureRate": 0,
-      "avgLatencyMs": 859,
-      "maxLatencyMs": 7379,
+      "avgLatencyMs": 1029,
+      "maxLatencyMs": 4677,
       "latencyPass": true,
       "runtimeEligible": true,
       "runtimeRejectionReasons": [],
@@ -245,35 +200,35 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 53,
           "avgQuality": 57,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 697,
-          "maxLatencyMs": 1895,
+          "avgLatencyMs": 1047,
+          "maxLatencyMs": 3275,
           "runtimeEligible": true
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
           "finalScore": 52,
           "avgQuality": 56,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 697,
-          "maxLatencyMs": 1190,
+          "avgLatencyMs": 1386,
+          "maxLatencyMs": 4677,
           "runtimeEligible": true
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
-          "finalScore": 52,
-          "avgQuality": 57,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 54,
+          "avgQuality": 59,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1183,
-          "maxLatencyMs": 7379,
+          "avgLatencyMs": 655,
+          "maxLatencyMs": 870,
           "runtimeEligible": true
         }
       ]
@@ -286,8 +241,8 @@
       "successRate": 1,
       "requestFailureRate": 0,
       "timeoutFailureRate": 0,
-      "avgLatencyMs": 1324,
-      "maxLatencyMs": 2638,
+      "avgLatencyMs": 671,
+      "maxLatencyMs": 776,
       "latencyPass": true,
       "runtimeEligible": true,
       "runtimeRejectionReasons": [],
@@ -303,35 +258,35 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 14,
           "avgQuality": 5,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1295,
-          "maxLatencyMs": 2489,
+          "avgLatencyMs": 682,
+          "maxLatencyMs": 742,
           "runtimeEligible": true
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
           "finalScore": 14,
           "avgQuality": 5,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1428,
-          "maxLatencyMs": 2456,
+          "avgLatencyMs": 669,
+          "maxLatencyMs": 746,
           "runtimeEligible": true
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
-          "finalScore": 13,
-          "avgQuality": 4,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 14,
+          "avgQuality": 5,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1249,
-          "maxLatencyMs": 2638,
+          "avgLatencyMs": 662,
+          "maxLatencyMs": 776,
           "runtimeEligible": true
         }
       ]
@@ -344,8 +299,8 @@
       "successRate": 1,
       "requestFailureRate": 0,
       "timeoutFailureRate": 0,
-      "avgLatencyMs": 1549,
-      "maxLatencyMs": 3797,
+      "avgLatencyMs": 1837,
+      "maxLatencyMs": 5304,
       "latencyPass": true,
       "runtimeEligible": true,
       "runtimeRejectionReasons": [],
@@ -361,49 +316,49 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 10,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1866,
-          "maxLatencyMs": 3797,
+          "avgLatencyMs": 1619,
+          "maxLatencyMs": 2124,
           "runtimeEligible": true
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
           "finalScore": 10,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1419,
-          "maxLatencyMs": 1944,
+          "avgLatencyMs": 2030,
+          "maxLatencyMs": 5304,
           "runtimeEligible": true
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
           "finalScore": 10,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1361,
-          "maxLatencyMs": 1691,
+          "avgLatencyMs": 1862,
+          "maxLatencyMs": 2374,
           "runtimeEligible": true
         }
       ]
     },
     {
-      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "id": "z-ai/glm-5.3-flash",
       "finalScore": 14,
       "avgQuality": 0,
       "hardPassRate": 0,
       "successRate": 1,
       "requestFailureRate": 0,
       "timeoutFailureRate": 0,
-      "avgLatencyMs": 1684,
-      "maxLatencyMs": 6592,
+      "avgLatencyMs": 2647,
+      "maxLatencyMs": 7180,
       "latencyPass": true,
       "runtimeEligible": true,
       "runtimeRejectionReasons": [],
@@ -419,118 +374,122 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
-          "finalScore": 10,
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
+          "finalScore": 9,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 2016,
-          "maxLatencyMs": 6493,
+          "avgLatencyMs": 3057,
+          "maxLatencyMs": 7180,
           "runtimeEligible": true
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
           "finalScore": 10,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1723,
-          "maxLatencyMs": 6592,
+          "avgLatencyMs": 2663,
+          "maxLatencyMs": 4702,
           "runtimeEligible": true
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
           "finalScore": 10,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1314,
-          "maxLatencyMs": 2507,
+          "avgLatencyMs": 2220,
+          "maxLatencyMs": 6443,
           "runtimeEligible": true
         }
       ]
     },
     {
       "id": "nvidia/ising-calibration-1.5-31b",
-      "finalScore": 51,
-      "avgQuality": 55,
+      "finalScore": 58,
+      "avgQuality": 78,
       "hardPassRate": 0,
-      "successRate": 0.949,
-      "requestFailureRate": 0.051,
-      "timeoutFailureRate": 0.051,
-      "avgLatencyMs": 2511,
-      "maxLatencyMs": 13304,
+      "successRate": 0.026,
+      "requestFailureRate": 0.256,
+      "timeoutFailureRate": 0.256,
+      "avgLatencyMs": 9617,
+      "maxLatencyMs": 9617,
       "latencyPass": false,
       "runtimeEligible": false,
       "runtimeRejectionReasons": [
-        "max latency 13304ms > 8000ms"
+        "avg latency 9617ms > 6000ms",
+        "max latency 9617ms > 8000ms",
+        "success rate 0.026 < 0.8",
+        "timeout failure rate 0.256 > 0.1",
+        "runtime eligible rate 0.000 < 0.5"
       ],
       "tested": 39,
-      "successCount": 37,
-      "requestFailureCount": 2,
-      "timeoutFailureCount": 2,
-      "skippedCount": 0,
+      "successCount": 1,
+      "requestFailureCount": 10,
+      "timeoutFailureCount": 10,
+      "skippedCount": 28,
       "appearances": 3,
       "appearanceRate": 1,
-      "runtimeEligibleRate": 0.667,
+      "runtimeEligibleRate": 0,
       "qualityEligibleRate": 0,
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
-          "finalScore": 51,
-          "avgQuality": 55,
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
+          "finalScore": 0,
+          "avgQuality": 0,
           "hardPassRate": 0,
-          "successRate": 1,
-          "avgLatencyMs": 1084,
-          "maxLatencyMs": 2799,
-          "runtimeEligible": true
+          "successRate": 0,
+          "avgLatencyMs": 0,
+          "maxLatencyMs": 0,
+          "runtimeEligible": false
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
-          "finalScore": 52,
-          "avgQuality": 56,
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
+          "finalScore": 0,
+          "avgQuality": 0,
           "hardPassRate": 0,
-          "successRate": 1,
-          "avgLatencyMs": 1184,
-          "maxLatencyMs": 1957,
-          "runtimeEligible": true
+          "successRate": 0,
+          "avgLatencyMs": 0,
+          "maxLatencyMs": 0,
+          "runtimeEligible": false
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
-          "finalScore": 50,
-          "avgQuality": 55,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 62,
+          "avgQuality": 78,
           "hardPassRate": 0,
-          "successRate": 0.846,
-          "avgLatencyMs": 5265,
-          "maxLatencyMs": 13304,
+          "successRate": 0.077,
+          "avgLatencyMs": 9617,
+          "maxLatencyMs": 9617,
           "runtimeEligible": false
         }
       ]
     },
     {
-      "id": "nvidia/nemotron-3-ultra-550b-a55b",
-      "finalScore": 11,
+      "id": "thinkingmachines/inkling-2-mini",
+      "finalScore": 12,
       "avgQuality": 0,
       "hardPassRate": 0,
-      "successRate": 0.949,
-      "requestFailureRate": 0.051,
-      "timeoutFailureRate": 0.051,
-      "avgLatencyMs": 4298,
-      "maxLatencyMs": 12290,
+      "successRate": 1,
+      "requestFailureRate": 0,
+      "timeoutFailureRate": 0,
+      "avgLatencyMs": 1557,
+      "maxLatencyMs": 11018,
       "latencyPass": false,
       "runtimeEligible": false,
       "runtimeRejectionReasons": [
-        "max latency 12290ms > 8000ms"
+        "max latency 11018ms > 8000ms"
       ],
       "tested": 39,
-      "successCount": 37,
-      "requestFailureCount": 2,
-      "timeoutFailureCount": 2,
+      "successCount": 39,
+      "requestFailureCount": 0,
+      "timeoutFailureCount": 0,
       "skippedCount": 0,
       "appearances": 3,
       "appearanceRate": 1,
@@ -539,127 +498,247 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
-          "finalScore": 9,
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
+          "finalScore": 10,
           "avgQuality": 0,
           "hardPassRate": 0,
-          "successRate": 0.923,
-          "avgLatencyMs": 4334,
-          "maxLatencyMs": 6702,
+          "successRate": 1,
+          "avgLatencyMs": 1516,
+          "maxLatencyMs": 3925,
           "runtimeEligible": true
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
-          "finalScore": 9,
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
+          "finalScore": 10,
           "avgQuality": 0,
           "hardPassRate": 0,
-          "successRate": 0.923,
-          "avgLatencyMs": 3833,
-          "maxLatencyMs": 5693,
-          "runtimeEligible": true
+          "successRate": 1,
+          "avgLatencyMs": 2235,
+          "maxLatencyMs": 11018,
+          "runtimeEligible": false
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 10,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 1,
+          "avgLatencyMs": 919,
+          "maxLatencyMs": 1768,
+          "runtimeEligible": true
+        }
+      ]
+    },
+    {
+      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "finalScore": 12,
+      "avgQuality": 0,
+      "hardPassRate": 0,
+      "successRate": 1,
+      "requestFailureRate": 0,
+      "timeoutFailureRate": 0,
+      "avgLatencyMs": 1622,
+      "maxLatencyMs": 9638,
+      "latencyPass": false,
+      "runtimeEligible": false,
+      "runtimeRejectionReasons": [
+        "max latency 9638ms > 8000ms"
+      ],
+      "tested": 39,
+      "successCount": 39,
+      "requestFailureCount": 0,
+      "timeoutFailureCount": 0,
+      "skippedCount": 0,
+      "appearances": 3,
+      "appearanceRate": 1,
+      "runtimeEligibleRate": 0.667,
+      "qualityEligibleRate": 0,
+      "runs": [
+        {
+          "runIndex": 1,
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
+          "finalScore": 10,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 1,
+          "avgLatencyMs": 1394,
+          "maxLatencyMs": 1967,
+          "runtimeEligible": true
+        },
+        {
+          "runIndex": 2,
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
+          "finalScore": 10,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 1,
+          "avgLatencyMs": 1914,
+          "maxLatencyMs": 9638,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 3,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 10,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 1,
+          "avgLatencyMs": 1557,
+          "maxLatencyMs": 4044,
+          "runtimeEligible": true
+        }
+      ]
+    },
+    {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "finalScore": 9,
+      "avgQuality": 0,
+      "hardPassRate": 0,
+      "successRate": 0.974,
+      "requestFailureRate": 0.026,
+      "timeoutFailureRate": 0.026,
+      "avgLatencyMs": 5805,
+      "maxLatencyMs": 10284,
+      "latencyPass": false,
+      "runtimeEligible": false,
+      "runtimeRejectionReasons": [
+        "max latency 10284ms > 8000ms",
+        "runtime eligible rate 0.333 < 0.5"
+      ],
+      "tested": 39,
+      "successCount": 38,
+      "requestFailureCount": 1,
+      "timeoutFailureCount": 1,
+      "skippedCount": 0,
+      "appearances": 3,
+      "appearanceRate": 1,
+      "runtimeEligibleRate": 0.333,
+      "qualityEligibleRate": 0,
+      "runs": [
+        {
+          "runIndex": 1,
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 9,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 4728,
-          "maxLatencyMs": 12290,
+          "avgLatencyMs": 5500,
+          "maxLatencyMs": 8412,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 2,
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
+          "finalScore": 8,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0.923,
+          "avgLatencyMs": 6730,
+          "maxLatencyMs": 10284,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 3,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 9,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 1,
+          "avgLatencyMs": 5184,
+          "maxLatencyMs": 7821,
+          "runtimeEligible": true
+        }
+      ]
+    },
+    {
+      "id": "minimaxai/minimax-m3.1-flash",
+      "finalScore": 4,
+      "avgQuality": 0,
+      "hardPassRate": 0,
+      "successRate": 0.487,
+      "requestFailureRate": 0.282,
+      "timeoutFailureRate": 0.051,
+      "avgLatencyMs": 6798,
+      "maxLatencyMs": 12633,
+      "latencyPass": false,
+      "runtimeEligible": false,
+      "runtimeRejectionReasons": [
+        "avg latency 6798ms > 6000ms",
+        "max latency 12633ms > 8000ms",
+        "success rate 0.487 < 0.8",
+        "runtime eligible rate 0.000 < 0.5"
+      ],
+      "tested": 39,
+      "successCount": 19,
+      "requestFailureCount": 11,
+      "timeoutFailureCount": 2,
+      "skippedCount": 9,
+      "appearances": 3,
+      "appearanceRate": 1,
+      "runtimeEligibleRate": 0,
+      "qualityEligibleRate": 0,
+      "runs": [
+        {
+          "runIndex": 1,
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
+          "finalScore": 3,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0.077,
+          "avgLatencyMs": 8449,
+          "maxLatencyMs": 8449,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 2,
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
+          "finalScore": 8,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0.769,
+          "avgLatencyMs": 5205,
+          "maxLatencyMs": 10426,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 3,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 7,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0.615,
+          "avgLatencyMs": 6739,
+          "maxLatencyMs": 12633,
           "runtimeEligible": false
         }
       ]
     },
     {
       "id": "thinkingmachines/inkling-2-small",
-      "finalScore": 5,
-      "avgQuality": 0,
-      "hardPassRate": 0,
-      "successRate": 0.692,
-      "requestFailureRate": 0.308,
-      "timeoutFailureRate": 0.308,
-      "avgLatencyMs": 8564,
-      "maxLatencyMs": 13552,
-      "latencyPass": false,
-      "runtimeEligible": false,
-      "runtimeRejectionReasons": [
-        "avg latency 8564ms > 6000ms",
-        "max latency 13552ms > 8000ms",
-        "success rate 0.692 < 0.8",
-        "timeout failure rate 0.308 > 0.1",
-        "runtime eligible rate 0.000 < 0.5"
-      ],
-      "tested": 39,
-      "successCount": 27,
-      "requestFailureCount": 12,
-      "timeoutFailureCount": 12,
-      "skippedCount": 0,
-      "appearances": 3,
-      "appearanceRate": 1,
-      "runtimeEligibleRate": 0,
-      "qualityEligibleRate": 0,
-      "runs": [
-        {
-          "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
-          "finalScore": 7,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 0.692,
-          "avgLatencyMs": 7393,
-          "maxLatencyMs": 13552,
-          "runtimeEligible": false
-        },
-        {
-          "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
-          "finalScore": 6,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 0.692,
-          "avgLatencyMs": 9377,
-          "maxLatencyMs": 12752,
-          "runtimeEligible": false
-        },
-        {
-          "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
-          "finalScore": 6,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 0.692,
-          "avgLatencyMs": 8923,
-          "maxLatencyMs": 13071,
-          "runtimeEligible": false
-        }
-      ]
-    },
-    {
-      "id": "mistralai/mistral-large-4-1t-a52b",
       "finalScore": 3,
       "avgQuality": 0,
       "hardPassRate": 0,
       "successRate": 0.256,
-      "requestFailureRate": 0.436,
-      "timeoutFailureRate": 0.436,
-      "avgLatencyMs": 9770,
-      "maxLatencyMs": 14238,
+      "requestFailureRate": 0.41,
+      "timeoutFailureRate": 0.41,
+      "avgLatencyMs": 10537,
+      "maxLatencyMs": 14259,
       "latencyPass": false,
       "runtimeEligible": false,
       "runtimeRejectionReasons": [
-        "avg latency 9770ms > 6000ms",
-        "max latency 14238ms > 8000ms",
+        "avg latency 10537ms > 6000ms",
+        "max latency 14259ms > 8000ms",
         "success rate 0.256 < 0.8",
-        "timeout failure rate 0.436 > 0.1",
+        "timeout failure rate 0.410 > 0.1",
         "runtime eligible rate 0.000 < 0.5"
       ],
       "tested": 39,
       "successCount": 10,
-      "requestFailureCount": 17,
-      "timeoutFailureCount": 17,
-      "skippedCount": 12,
+      "requestFailureCount": 16,
+      "timeoutFailureCount": 16,
+      "skippedCount": 13,
       "appearances": 3,
       "appearanceRate": 1,
       "runtimeEligibleRate": 0,
@@ -667,169 +746,41 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
-          "finalScore": 5,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 0.385,
-          "avgLatencyMs": 9226,
-          "maxLatencyMs": 14238,
-          "runtimeEligible": false
-        },
-        {
-          "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 3,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 0.077,
-          "avgLatencyMs": 10005,
-          "maxLatencyMs": 10005,
-          "runtimeEligible": false
-        },
-        {
-          "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
-          "finalScore": 4,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 0.308,
-          "avgLatencyMs": 10078,
-          "maxLatencyMs": 13116,
-          "runtimeEligible": false
-        }
-      ]
-    },
-    {
-      "id": "stepfun-ai/step-5-preview",
-      "finalScore": 3,
-      "avgQuality": 0,
-      "hardPassRate": 0,
-      "successRate": 0.154,
-      "requestFailureRate": 0.282,
-      "timeoutFailureRate": 0.282,
-      "avgLatencyMs": 13615,
-      "maxLatencyMs": 14841,
-      "latencyPass": false,
-      "runtimeEligible": false,
-      "runtimeRejectionReasons": [
-        "avg latency 13615ms > 6000ms",
-        "max latency 14841ms > 8000ms",
-        "success rate 0.154 < 0.8",
-        "timeout failure rate 0.282 > 0.1",
-        "runtime eligible rate 0.000 < 0.5"
-      ],
-      "tested": 39,
-      "successCount": 6,
-      "requestFailureCount": 11,
-      "timeoutFailureCount": 11,
-      "skippedCount": 22,
-      "appearances": 3,
-      "appearanceRate": 1,
-      "runtimeEligibleRate": 0,
-      "qualityEligibleRate": 0,
-      "runs": [
-        {
-          "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
-          "finalScore": 0,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 0,
-          "avgLatencyMs": 0,
-          "maxLatencyMs": 0,
+          "avgLatencyMs": 11678,
+          "maxLatencyMs": 11678,
           "runtimeEligible": false
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
-          "finalScore": 2,
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
+          "finalScore": 6,
           "avgQuality": 0,
           "hardPassRate": 0,
-          "successRate": 0.077,
-          "avgLatencyMs": 14043,
-          "maxLatencyMs": 14043,
+          "successRate": 0.538,
+          "avgLatencyMs": 9132,
+          "maxLatencyMs": 12407,
           "runtimeEligible": false
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
-          "finalScore": 4,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 3,
           "avgQuality": 0,
           "hardPassRate": 0,
-          "successRate": 0.385,
-          "avgLatencyMs": 13186,
-          "maxLatencyMs": 14841,
+          "successRate": 0.154,
+          "avgLatencyMs": 10800,
+          "maxLatencyMs": 14259,
           "runtimeEligible": false
         }
       ]
     },
     {
       "id": "moonshotai/kimi-k3.1-pro",
-      "finalScore": 2,
-      "avgQuality": 0,
-      "hardPassRate": 0,
-      "successRate": 0,
-      "requestFailureRate": 0.231,
-      "timeoutFailureRate": 0.154,
-      "avgLatencyMs": 0,
-      "maxLatencyMs": 0,
-      "latencyPass": false,
-      "runtimeEligible": false,
-      "runtimeRejectionReasons": [
-        "avg latency 0ms > 6000ms",
-        "max latency 0ms > 8000ms",
-        "success rate 0.000 < 0.8",
-        "timeout failure rate 0.154 > 0.1",
-        "runtime eligible rate 0.000 < 0.5"
-      ],
-      "tested": 39,
-      "successCount": 0,
-      "requestFailureCount": 9,
-      "timeoutFailureCount": 6,
-      "skippedCount": 30,
-      "appearances": 3,
-      "appearanceRate": 1,
-      "runtimeEligibleRate": 0,
-      "qualityEligibleRate": 0,
-      "runs": [
-        {
-          "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
-          "finalScore": 0,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 0,
-          "avgLatencyMs": 0,
-          "maxLatencyMs": 0,
-          "runtimeEligible": false
-        },
-        {
-          "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
-          "finalScore": 0,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 0,
-          "avgLatencyMs": 0,
-          "maxLatencyMs": 0,
-          "runtimeEligible": false
-        },
-        {
-          "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
-          "finalScore": 0,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 0,
-          "avgLatencyMs": 0,
-          "maxLatencyMs": 0,
-          "runtimeEligible": false
-        }
-      ]
-    },
-    {
-      "id": "z-ai/glm-5.3-flash",
       "finalScore": 2,
       "avgQuality": 0,
       "hardPassRate": 0,
@@ -859,7 +810,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -870,7 +821,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -881,7 +832,70 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 0,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0,
+          "avgLatencyMs": 0,
+          "maxLatencyMs": 0,
+          "runtimeEligible": false
+        }
+      ]
+    },
+    {
+      "id": "nvidia/nemotron-3.5-bolt-e4b",
+      "finalScore": 2,
+      "avgQuality": 0,
+      "hardPassRate": 0,
+      "successRate": 0,
+      "requestFailureRate": 0.231,
+      "timeoutFailureRate": 0,
+      "avgLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "latencyPass": false,
+      "runtimeEligible": false,
+      "runtimeRejectionReasons": [
+        "avg latency 0ms > 6000ms",
+        "max latency 0ms > 8000ms",
+        "success rate 0.000 < 0.8",
+        "runtime eligible rate 0.000 < 0.5"
+      ],
+      "tested": 39,
+      "successCount": 0,
+      "requestFailureCount": 9,
+      "timeoutFailureCount": 0,
+      "skippedCount": 30,
+      "appearances": 3,
+      "appearanceRate": 1,
+      "runtimeEligibleRate": 0,
+      "qualityEligibleRate": 0,
+      "runs": [
+        {
+          "runIndex": 1,
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
+          "finalScore": 0,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0,
+          "avgLatencyMs": 0,
+          "maxLatencyMs": 0,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 2,
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
+          "finalScore": 0,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0,
+          "avgLatencyMs": 0,
+          "maxLatencyMs": 0,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 3,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -922,7 +936,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -933,7 +947,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -944,7 +958,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -985,7 +999,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -996,7 +1010,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -1007,7 +1021,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -1048,7 +1062,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -1059,7 +1073,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -1070,7 +1084,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -1111,7 +1125,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -1122,7 +1136,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -1133,7 +1147,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -1145,29 +1159,29 @@
       ]
     },
     {
-      "id": "minimaxai/minimax-m3.1-flash",
+      "id": "stepfun-ai/step-5-preview",
       "finalScore": 2,
       "avgQuality": 0,
       "hardPassRate": 0,
-      "successRate": 0.026,
+      "successRate": 0,
       "requestFailureRate": 0.231,
       "timeoutFailureRate": 0.231,
-      "avgLatencyMs": 9836,
-      "maxLatencyMs": 9836,
+      "avgLatencyMs": 0,
+      "maxLatencyMs": 0,
       "latencyPass": false,
       "runtimeEligible": false,
       "runtimeRejectionReasons": [
-        "avg latency 9836ms > 6000ms",
-        "max latency 9836ms > 8000ms",
-        "success rate 0.026 < 0.8",
+        "avg latency 0ms > 6000ms",
+        "max latency 0ms > 8000ms",
+        "success rate 0.000 < 0.8",
         "timeout failure rate 0.231 > 0.1",
         "runtime eligible rate 0.000 < 0.5"
       ],
       "tested": 39,
-      "successCount": 1,
+      "successCount": 0,
       "requestFailureCount": 9,
       "timeoutFailureCount": 9,
-      "skippedCount": 29,
+      "skippedCount": 30,
       "appearances": 3,
       "appearanceRate": 1,
       "runtimeEligibleRate": 0,
@@ -1175,7 +1189,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-07T11:09:55.839Z",
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -1186,24 +1200,88 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-07T11:22:57.691Z",
-          "finalScore": 3,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 0.077,
-          "avgLatencyMs": 9836,
-          "maxLatencyMs": 9836,
-          "runtimeEligible": false
-        },
-        {
-          "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-07T11:39:14.431Z",
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 0,
           "avgLatencyMs": 0,
           "maxLatencyMs": 0,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 3,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 0,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0,
+          "avgLatencyMs": 0,
+          "maxLatencyMs": 0,
+          "runtimeEligible": false
+        }
+      ]
+    },
+    {
+      "id": "mistralai/mistral-large-4-1t-a52b",
+      "finalScore": 2,
+      "avgQuality": 0,
+      "hardPassRate": 0,
+      "successRate": 0.077,
+      "requestFailureRate": 0.333,
+      "timeoutFailureRate": 0.333,
+      "avgLatencyMs": 12378,
+      "maxLatencyMs": 14834,
+      "latencyPass": false,
+      "runtimeEligible": false,
+      "runtimeRejectionReasons": [
+        "avg latency 12378ms > 6000ms",
+        "max latency 14834ms > 8000ms",
+        "success rate 0.077 < 0.8",
+        "timeout failure rate 0.333 > 0.1",
+        "runtime eligible rate 0.000 < 0.5"
+      ],
+      "tested": 39,
+      "successCount": 3,
+      "requestFailureCount": 13,
+      "timeoutFailureCount": 13,
+      "skippedCount": 23,
+      "appearances": 3,
+      "appearanceRate": 1,
+      "runtimeEligibleRate": 0,
+      "qualityEligibleRate": 0,
+      "runs": [
+        {
+          "runIndex": 1,
+          "sourceUpdatedAt": "2026-12-14T17:01:14.521Z",
+          "finalScore": 3,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0.154,
+          "avgLatencyMs": 9922,
+          "maxLatencyMs": 10919,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 2,
+          "sourceUpdatedAt": "2026-12-14T17:15:21.723Z",
+          "finalScore": 0,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0,
+          "avgLatencyMs": 0,
+          "maxLatencyMs": 0,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 3,
+          "sourceUpdatedAt": "2026-12-14T17:28:33.895Z",
+          "finalScore": 2,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0.077,
+          "avgLatencyMs": 14834,
+          "maxLatencyMs": 14834,
           "runtimeEligible": false
         }
       ]
@@ -1224,7 +1302,7 @@
           "含禁用词或格式: 泛营销词",
           "主类目未放最前: 期望 玛丽珍单鞋"
         ],
-        "elapsedMs": 730
+        "elapsedMs": 661
       },
       {
         "ok": true,
@@ -1238,7 +1316,7 @@
           "字数 26 不在 35-55",
           "主类目未放最前: 期望 玛丽珍单鞋"
         ],
-        "elapsedMs": 584
+        "elapsedMs": 734
       },
       {
         "ok": true,
@@ -1252,36 +1330,36 @@
           "字数 21 不在 35-55",
           "主类目未放最前: 期望 人字拖鞋"
         ],
-        "elapsedMs": 7379
+        "elapsedMs": 515
       },
       {
         "ok": true,
         "rawTitle": "35-43码 大码女鞋法式波点高跟鞋2026新款夏季网红细跟一字带凉鞋",
-        "rawOutput": "女鞋法式波点细跟一字带凉鞋夏季网红新款轻薄透气",
-        "cleaned": "女鞋法式波点细跟一字带凉鞋夏季网红新款轻薄透气",
-        "score": 54,
+        "rawOutput": "女鞋法式波点细跟一字带凉鞋夏季网红鞋",
+        "cleaned": "女鞋法式波点细跟一字带凉鞋夏季网红鞋",
+        "score": 48,
         "hardPass": false,
-        "count": 23,
+        "count": 18,
         "reasons": [
-          "字数 23 不在 35-55",
+          "字数 18 不在 35-55",
           "含禁用词或格式: 泛营销词",
           "主类目未放最前: 期望 一字带凉鞋"
         ],
-        "elapsedMs": 443
+        "elapsedMs": 542
       },
       {
         "ok": true,
         "rawTitle": "35-43码 大码女鞋编织粗跟凉拖鞋女夏季外穿时尚百搭配裙子凉鞋41",
-        "rawOutput": "女鞋编织粗跟凉拖鞋夏季时尚百搭外穿轻薄舒适适合凉鞋配裙子",
-        "cleaned": "女鞋编织粗跟凉拖鞋夏季时尚百搭外穿轻薄舒适适合凉鞋配裙子",
-        "score": 76,
+        "rawOutput": "女鞋编织粗跟凉拖鞋夏季时尚百搭外穿轻薄舒适配裙凉鞋",
+        "cleaned": "女鞋编织粗跟凉拖鞋夏季时尚百搭外穿轻薄舒适配裙凉鞋",
+        "score": 70,
         "hardPass": false,
-        "count": 28,
+        "count": 25,
         "reasons": [
-          "字数 28 不在 35-55",
+          "字数 25 不在 35-55",
           "主类目未放最前: 期望 凉拖鞋"
         ],
-        "elapsedMs": 571
+        "elapsedMs": 870
       },
       {
         "ok": true,
@@ -1295,7 +1373,7 @@
           "字数 25 不在 35-55",
           "主类目未放最前: 期望 豆豆鞋"
         ],
-        "elapsedMs": 2113
+        "elapsedMs": 636
       },
       {
         "ok": true,
@@ -1309,52 +1387,52 @@
           "字数 20 不在 35-55",
           "主类目未放最前: 期望 凉拖鞋"
         ],
-        "elapsedMs": 453
+        "elapsedMs": 511
       },
       {
         "ok": true,
         "rawTitle": "2026新款春秋欧美风性感尖头女单鞋现货跨境大码满钉细跟高跟鞋女",
-        "rawOutput": "女单鞋 尖头细跟高跟鞋 2026新款春秋欧美风性感鞋 现货女鞋",
-        "cleaned": "女单鞋 尖头细跟高跟鞋 2026新款春秋欧美风性感鞋 现货女鞋",
-        "score": 40,
+        "rawOutput": "女单鞋 尖头细跟高跟鞋 2026新款春秋欧美风性感鞋 现货女鞋时尚外出鞋",
+        "cleaned": "女单鞋 尖头细跟高跟鞋 2026新款春秋欧美风性感鞋 现货女鞋时尚外出鞋",
+        "score": 50,
         "hardPass": false,
-        "count": 28,
+        "count": 33,
         "reasons": [
-          "字数 28 不在 35-55",
+          "字数 33 不在 35-55",
           "含禁用词或格式: 年份 跨境外贸渠道词 泛营销词",
           "主类目未放最前: 期望 高跟鞋"
         ],
-        "elapsedMs": 502
+        "elapsedMs": 751
       },
       {
         "ok": true,
         "rawTitle": "欧美跨境大码单鞋女简约复古风春夏季2026新款纯色大码豆豆小皮鞋",
-        "rawOutput": "女简约复古纯色豆豆小皮鞋 欧美跨境春夏季新款2026鞋子",
-        "cleaned": "女简约复古纯色豆豆小皮鞋 欧美跨境春夏季新款2026鞋子",
-        "score": 38,
+        "rawOutput": "简约复古纯色豆豆小皮鞋女鞋春夏季欧美时尚2026新款休闲鞋",
+        "cleaned": "简约复古纯色豆豆小皮鞋女鞋春夏季欧美时尚2026新款休闲鞋",
+        "score": 54,
         "hardPass": false,
-        "count": 27,
+        "count": 29,
         "reasons": [
-          "字数 27 不在 35-55",
-          "含禁用词或格式: 年份 跨境外贸渠道词 泛营销词",
+          "字数 29 不在 35-55",
+          "含禁用词或格式: 年份 泛营销词",
           "主类目未放最前: 期望 豆豆小皮鞋"
         ],
-        "elapsedMs": 445
+        "elapsedMs": 693
       },
       {
         "ok": true,
         "rawTitle": "ZA夏季新品2026外贸厚底女鞋圆头水钻饰镂空拼接时尚一字凉拖鞋女",
-        "rawOutput": "圆头厚底镂空水钻凉拖鞋女鞋夏季时尚一字凉鞋",
-        "cleaned": "圆头厚底镂空水钻凉拖鞋女鞋夏季时尚一字凉鞋",
-        "score": 36,
+        "rawOutput": "圆头厚底镂空水钻女鞋时尚一字凉拖鞋夏季新品",
+        "cleaned": "圆头厚底镂空水钻女鞋时尚一字凉拖鞋夏季新品",
+        "score": 50,
         "hardPass": false,
         "count": 21,
         "reasons": [
           "字数 21 不在 35-55",
-          "缺少主类目: 一字凉拖鞋",
-          "疑似新增不一致类目词: 凉鞋"
+          "含禁用词或格式: 泛营销词",
+          "主类目未放最前: 期望 一字凉拖鞋"
         ],
-        "elapsedMs": 406
+        "elapsedMs": 589
       },
       {
         "ok": true,
@@ -1368,503 +1446,140 @@
           "字数 26 不在 35-55",
           "主类目未放最前: 期望 鱼嘴高跟拖鞋"
         ],
-        "elapsedMs": 464
+        "elapsedMs": 691
       },
       {
         "ok": true,
         "rawTitle": "欧美跨境直供外贸大码43wish新款女士坡跟鱼嘴厚底铆钉凉鞋",
-        "rawOutput": "女士鱼嘴厚底凉鞋 欧美直供坡跟铆钉设计 夏季休闲舒适",
-        "cleaned": "女士鱼嘴厚底凉鞋 欧美直供坡跟铆钉设计 夏季休闲舒适",
-        "score": 38,
+        "rawOutput": "女士坡跟鱼嘴厚底凉鞋 欧美直供 新款时尚铆钉设计 夏季休闲穿搭",
+        "cleaned": "女士坡跟鱼嘴厚底凉鞋 欧美直供 新款时尚铆钉设计 夏季休闲穿搭",
+        "score": 34,
         "hardPass": false,
-        "count": 24,
+        "count": 28,
         "reasons": [
-          "字数 24 不在 35-55",
-          "含禁用词或格式: 跨境外贸渠道词",
+          "字数 28 不在 35-55",
+          "含禁用词或格式: 跨境外贸渠道词 泛营销词",
           "缺少主类目: 坡跟鱼嘴厚底铆钉凉鞋"
         ],
-        "elapsedMs": 498
+        "elapsedMs": 669
       },
       {
         "ok": true,
         "rawTitle": "跨境外贸大码平底拖鞋女2024年夏季新款欧美流苏沙滩女鞋43码wish",
-        "rawOutput": "平底拖鞋女欧美流苏沙滩拖鞋2024年夏季新款轻柔舒适休闲鞋",
-        "cleaned": "平底拖鞋女欧美流苏沙滩拖鞋2024年夏季新款轻柔舒适休闲鞋",
-        "score": 64,
+        "rawOutput": "平底拖鞋女欧美流苏沙滩鞋夏季舒适轻底休闲鞋",
+        "cleaned": "平底拖鞋女欧美流苏沙滩鞋夏季舒适轻底休闲鞋",
+        "score": 72,
         "hardPass": false,
-        "count": 29,
+        "count": 21,
         "reasons": [
-          "字数 29 不在 35-55",
-          "含禁用词或格式: 年份 泛营销词"
+          "字数 21 不在 35-55"
         ],
-        "elapsedMs": 785
-      }
-    ],
-    "nvidia/nemotron-3.5-bolt-e4b": [
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋复古圆头玛丽珍单鞋女春秋新款编织镂空透气凉鞋",
-        "rawOutput": "女鞋玛丽珍复古圆头编织镂空透气春秋穿搭",
-        "cleaned": "女鞋玛丽珍复古圆头编织镂空透气春秋穿搭",
-        "score": 42,
-        "hardPass": false,
-        "count": 19,
-        "reasons": [
-          "字数 19 不在 35-55",
-          "缺少主类目: 玛丽珍单鞋"
-        ],
-        "elapsedMs": 450
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋方头浅口蝴蝶结玛丽珍单鞋女外穿平底舒适豆豆鞋",
-        "rawOutput": "女鞋玛丽珍方头浅口蝴蝶结平底舒适豆豆鞋日常穿搭",
-        "cleaned": "女鞋玛丽珍方头浅口蝴蝶结平底舒适豆豆鞋日常穿搭",
-        "score": 48,
-        "hardPass": false,
-        "count": 23,
-        "reasons": [
-          "字数 23 不在 35-55",
-          "缺少主类目: 玛丽珍单鞋"
-        ],
-        "elapsedMs": 472
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋41夹脚人字拖鞋女夏外穿糖果色简约休闲沙滩凉拖",
-        "rawOutput": "女鞋夹脚人字拖鞋夏日休闲沙灘涼拖糖果色簡約穿搭",
-        "cleaned": "女鞋夹脚人字拖鞋夏日休闲沙灘涼拖糖果色簡約穿搭",
-        "score": 64,
-        "hardPass": false,
-        "count": 23,
-        "reasons": [
-          "字数 23 不在 35-55",
-          "主类目未放最前: 期望 人字拖鞋",
-          "核心属性保留偏少: 3/6"
-        ],
-        "elapsedMs": 501
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋法式波点高跟鞋2026新款夏季网红细跟一字带凉鞋",
-        "rawOutput": "女鞋法式波点高跟鞋夏季细跟一字带凉鞋",
-        "cleaned": "女鞋法式波点高跟鞋夏季细跟一字带凉鞋",
-        "score": 60,
-        "hardPass": false,
-        "count": 18,
-        "reasons": [
-          "字数 18 不在 35-55",
-          "主类目未放最前: 期望 一字带凉鞋"
-        ],
-        "elapsedMs": 436
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋编织粗跟凉拖鞋女夏季外穿时尚百搭配裙子凉鞋41",
-        "rawOutput": "女鞋编织粗跟凉拖鞋夏季時尚百搭裙子穿搭",
-        "cleaned": "女鞋编织粗跟凉拖鞋夏季時尚百搭裙子穿搭",
-        "score": 60,
-        "hardPass": false,
-        "count": 19,
-        "reasons": [
-          "字数 19 不在 35-55",
-          "主类目未放最前: 期望 凉拖鞋"
-        ],
-        "elapsedMs": 437
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋复古温柔波点单鞋女平底舒适浅口一脚蹬豆豆鞋53",
-        "rawOutput": "女鞋复古波点平底豆豆鞋舒適淺口一腳蹬休閒穿搭",
-        "cleaned": "女鞋复古波点平底豆豆鞋舒適淺口一腳蹬休閒穿搭",
-        "score": 59,
-        "hardPass": false,
-        "count": 22,
-        "reasons": [
-          "字数 22 不在 35-55",
-          "主类目未放最前: 期望 豆豆鞋",
-          "核心属性保留偏少: 3/7"
-        ],
-        "elapsedMs": 487
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋复古编织平底凉拖鞋女夏季新款时尚度假人字拖42",
-        "rawOutput": "女鞋复古编织平底凉拖鞋夏季度假时尚穿搭",
-        "cleaned": "女鞋复古编织平底凉拖鞋夏季度假时尚穿搭",
-        "score": 60,
-        "hardPass": false,
-        "count": 19,
-        "reasons": [
-          "字数 19 不在 35-55",
-          "主类目未放最前: 期望 凉拖鞋"
-        ],
-        "elapsedMs": 399
-      },
-      {
-        "ok": true,
-        "rawTitle": "2026新款春秋欧美风性感尖头女单鞋现货跨境大码满钉细跟高跟鞋女",
-        "rawOutput": "女单鞋尖头高跟鞋春秋欧美风性感细跟",
-        "cleaned": "女单鞋尖头高跟鞋春秋欧美风性感细跟",
-        "score": 60,
-        "hardPass": false,
-        "count": 17,
-        "reasons": [
-          "字数 17 不在 35-55",
-          "主类目未放最前: 期望 高跟鞋"
-        ],
-        "elapsedMs": 376
-      },
-      {
-        "ok": true,
-        "rawTitle": "欧美跨境大码单鞋女简约复古风春夏季2026新款纯色大码豆豆小皮鞋",
-        "rawOutput": "女豆豆小皮鞋简约复古风春夏季纯色休闲穿搭",
-        "cleaned": "女豆豆小皮鞋简约复古风春夏季纯色休闲穿搭",
-        "score": 60,
-        "hardPass": false,
-        "count": 20,
-        "reasons": [
-          "字数 20 不在 35-55",
-          "主类目未放最前: 期望 豆豆小皮鞋"
-        ],
-        "elapsedMs": 435
-      },
-      {
-        "ok": true,
-        "rawTitle": "ZA夏季新品2026外贸厚底女鞋圆头水钻饰镂空拼接时尚一字凉拖鞋女",
-        "rawOutput": "女鞋圆头水钻饰镂空拼接夏季时尚一字凉拖鞋",
-        "cleaned": "女鞋圆头水钻饰镂空拼接夏季时尚一字凉拖鞋",
-        "score": 60,
-        "hardPass": false,
-        "count": 20,
-        "reasons": [
-          "字数 20 不在 35-55",
-          "主类目未放最前: 期望 一字凉拖鞋"
-        ],
-        "elapsedMs": 432
-      },
-      {
-        "ok": true,
-        "rawTitle": "2026夏季跨境金属扣沙滩凉拖鞋人字拖粗跟外贸大码鱼嘴高跟拖鞋女",
-        "rawOutput": "沙滩凉拖鞋金属扣粗跟鱼嘴高跟女夏季穿搭",
-        "cleaned": "沙滩凉拖鞋金属扣粗跟鱼嘴高跟女夏季穿搭",
-        "score": 42,
-        "hardPass": false,
-        "count": 19,
-        "reasons": [
-          "字数 19 不在 35-55",
-          "缺少主类目: 鱼嘴高跟拖鞋"
-        ],
-        "elapsedMs": 422
-      },
-      {
-        "ok": true,
-        "rawTitle": "欧美跨境直供外贸大码43wish新款女士坡跟鱼嘴厚底铆钉凉鞋",
-        "rawOutput": "女士坡跟鱼嘴厚底铆钉凉鞋欧美时尚夏日穿搭",
-        "cleaned": "女士坡跟鱼嘴厚底铆钉凉鞋欧美时尚夏日穿搭",
-        "score": 60,
-        "hardPass": false,
-        "count": 20,
-        "reasons": [
-          "字数 20 不在 35-55",
-          "主类目未放最前: 期望 坡跟鱼嘴厚底铆钉凉鞋"
-        ],
-        "elapsedMs": 420
-      },
-      {
-        "ok": true,
-        "rawTitle": "跨境外贸大码平底拖鞋女2024年夏季新款欧美流苏沙滩女鞋43码wish",
-        "rawOutput": "平底拖鞋女欧美流苏沙灘鞋夏季穿搭",
-        "cleaned": "平底拖鞋女欧美流苏沙灘鞋夏季穿搭",
-        "score": 70,
-        "hardPass": false,
-        "count": 16,
-        "reasons": [
-          "字数 16 不在 35-55"
-        ],
-        "elapsedMs": 387
-      }
-    ],
-    "nvidia/ising-calibration-1.5-31b": [
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋复古圆头玛丽珍单鞋女春秋新款编织镂空透气凉鞋",
-        "rawOutput": "女鞋复古圆头玛丽珍单鞋 春秋新款编织镂空透气凉鞋 舒适百搭休闲鞋",
-        "cleaned": "女鞋复古圆头玛丽珍单鞋 春秋新款编织镂空透气凉鞋 舒适百搭休闲鞋",
-        "score": 68,
-        "hardPass": false,
-        "count": 30,
-        "reasons": [
-          "字数 30 不在 35-55",
-          "含禁用词或格式: 泛营销词",
-          "主类目未放最前: 期望 玛丽珍单鞋"
-        ],
-        "elapsedMs": 1764
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋方头浅口蝴蝶结玛丽珍单鞋女外穿平底舒适豆豆鞋",
-        "rawOutput": "女鞋方头浅口蝴蝶结玛丽珍单鞋平底舒适豆豆鞋日常通勤休闲鞋",
-        "cleaned": "女鞋方头浅口蝴蝶结玛丽珍单鞋平底舒适豆豆鞋日常通勤休闲鞋",
-        "score": 76,
-        "hardPass": false,
-        "count": 28,
-        "reasons": [
-          "字数 28 不在 35-55",
-          "主类目未放最前: 期望 玛丽珍单鞋"
-        ],
-        "elapsedMs": 967
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋41夹脚人字拖鞋女夏外穿糖果色简约休闲沙滩凉拖",
-        "rawOutput": "女鞋夹脚人字拖鞋夏日休闲沙滩凉拖糖果色简约设计",
-        "cleaned": "女鞋夹脚人字拖鞋夏日休闲沙滩凉拖糖果色简约设计",
-        "score": 66,
-        "hardPass": false,
-        "count": 23,
-        "reasons": [
-          "字数 23 不在 35-55",
-          "主类目未放最前: 期望 人字拖鞋"
-        ],
-        "elapsedMs": 946
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋法式波点高跟鞋2026新款夏季网红细跟一字带凉鞋",
-        "rawOutput": "女鞋法式波点高跟鞋 细跟一字带 凉鞋 夏季新款 优雅时尚",
-        "cleaned": "女鞋法式波点高跟鞋 细跟一字带 凉鞋 夏季新款 优雅时尚",
-        "score": 38,
-        "hardPass": false,
-        "count": 24,
-        "reasons": [
-          "字数 24 不在 35-55",
-          "含禁用词或格式: 泛营销词",
-          "缺少主类目: 一字带凉鞋"
-        ],
-        "elapsedMs": 1507
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋编织粗跟凉拖鞋女夏季外穿时尚百搭配裙子凉鞋41",
-        "rawOutput": "女鞋编织粗跟凉拖鞋 夏季外穿时尚百搭 舒适透气休闲鞋",
-        "cleaned": "女鞋编织粗跟凉拖鞋 夏季外穿时尚百搭 舒适透气休闲鞋",
-        "score": 68,
-        "hardPass": false,
-        "count": 24,
-        "reasons": [
-          "字数 24 不在 35-55",
-          "主类目未放最前: 期望 凉拖鞋"
-        ],
-        "elapsedMs": 930
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋复古温柔波点单鞋女平底舒适浅口一脚蹬豆豆鞋53",
-        "rawOutput": "女鞋复古波点平底单鞋舒适浅口一脚蹬豆豆鞋",
-        "cleaned": "女鞋复古波点平底单鞋舒适浅口一脚蹬豆豆鞋",
-        "score": 60,
-        "hardPass": false,
-        "count": 20,
-        "reasons": [
-          "字数 20 不在 35-55",
-          "主类目未放最前: 期望 豆豆鞋"
-        ],
-        "elapsedMs": 3494
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋复古编织平底凉拖鞋女夏季新款时尚度假人字拖42",
-        "rawOutput": "女鞋复古编织平底凉拖鞋 夏季新款时尚度假人字拖 舒适透气休闲鞋",
-        "cleaned": "女鞋复古编织平底凉拖鞋 夏季新款时尚度假人字拖 舒适透气休闲鞋",
-        "score": 66,
-        "hardPass": false,
-        "count": 29,
-        "reasons": [
-          "字数 29 不在 35-55",
-          "含禁用词或格式: 泛营销词",
-          "主类目未放最前: 期望 凉拖鞋"
-        ],
-        "elapsedMs": 4995
-      },
-      {
-        "ok": false,
-        "rawTitle": "2026新款春秋欧美风性感尖头女单鞋现货跨境大码满钉细跟高跟鞋女",
-        "error": "TIMEOUT after 15000ms",
-        "errorCode": "timeout"
-      },
-      {
-        "ok": true,
-        "rawTitle": "欧美跨境大码单鞋女简约复古风春夏季2026新款纯色大码豆豆小皮鞋",
-        "rawOutput": "欧美跨境单鞋女简约复古风春夏季2026新款纯色豆豆小皮鞋",
-        "cleaned": "欧美跨境单鞋女简约复古风春夏季2026新款纯色豆豆小皮鞋",
-        "score": 40,
-        "hardPass": false,
-        "count": 28,
-        "reasons": [
-          "字数 28 不在 35-55",
-          "含禁用词或格式: 年份 跨境外贸渠道词 泛营销词",
-          "主类目未放最前: 期望 豆豆小皮鞋"
-        ],
-        "elapsedMs": 13304
-      },
-      {
-        "ok": true,
-        "rawTitle": "ZA夏季新品2026外贸厚底女鞋圆头水钻饰镂空拼接时尚一字凉拖鞋女",
-        "rawOutput": "夏季新品圆头水钻镂空拼接时尚一字凉拖鞋女",
-        "cleaned": "夏季新品圆头水钻镂空拼接时尚一字凉拖鞋女",
-        "score": 48,
-        "hardPass": false,
-        "count": 20,
-        "reasons": [
-          "字数 20 不在 35-55",
-          "含禁用词或格式: 泛营销词",
-          "主类目未放最前: 期望 一字凉拖鞋"
-        ],
-        "elapsedMs": 9735
-      },
-      {
-        "ok": true,
-        "rawTitle": "2026夏季跨境金属扣沙滩凉拖鞋人字拖粗跟外贸大码鱼嘴高跟拖鞋女",
-        "rawOutput": "商品主类目词 + 核心属性词 + 高价值卖点词 + 场景用途词\n\n粗跟鱼嘴高跟拖鞋女 金属扣沙滩凉拖鞋 人字拖 2026夏季跨境外贸",
-        "cleaned": "商品主类目词 核心属性词 高价值卖点词 场景用途词 粗跟鱼嘴高跟拖鞋女 金属扣沙滩凉拖鞋 人字拖 2026夏季跨境外贸",
-        "score": 43,
-        "hardPass": false,
-        "count": 52,
-        "reasons": [
-          "含禁用词或格式: 年份 跨境外贸渠道词",
-          "主类目未放最前: 期望 鱼嘴高跟拖鞋",
-          "原始输出含标点",
-          "不是纯一行标题"
-        ],
-        "elapsedMs": 7860
-      },
-      {
-        "ok": false,
-        "rawTitle": "欧美跨境直供外贸大码43wish新款女士坡跟鱼嘴厚底铆钉凉鞋",
-        "error": "TIMEOUT after 15000ms",
-        "errorCode": "timeout"
-      },
-      {
-        "ok": true,
-        "rawTitle": "跨境外贸大码平底拖鞋女2024年夏季新款欧美流苏沙滩女鞋43码wish",
-        "rawOutput": "【高曝光 + 高命中率 + 可转化】的商品标题：\n\n**流苏平底拖鞋 女士夏季沙滩鞋 欧美时尚休闲鞋**\n\n*   **流苏平底拖鞋**: 明确商品类型，突出装饰特色。\n*   **女士夏季沙滩鞋**: 强调适用性别、季节和场景，提高搜索匹配度。\n*   **欧美时尚休闲鞋**: 增加国际化和时尚感，吸引目标消费者。",
-        "cleaned": "【高曝光 高命中率 可转化】的商品标题 流苏平底拖鞋 女士夏季沙滩鞋 欧美时尚休闲鞋 流苏平底拖鞋 明确商品类型 突出装饰特色 女士夏季沙滩鞋 强调适用性别 季节和场景 提高搜索匹配度 欧美时尚休闲鞋 增加国际化和时尚感 吸引目标消费者",
-        "score": 37,
-        "hardPass": false,
-        "count": 103,
-        "reasons": [
-          "字数 103 不在 35-55",
-          "主类目未放最前: 期望 平底拖鞋",
-          "原始输出含标点",
-          "不是纯一行标题"
-        ],
-        "elapsedMs": 12413
+        "elapsedMs": 656
       }
     ],
     "nvidia/riva-translate-4b-instruct-v2": [
       {
         "ok": true,
         "rawTitle": "35-43码 大码女鞋复古圆头玛丽珍单鞋女春秋新款编织镂空透气凉鞋",
-        "rawOutput": "The original title (with the size interference removed): Women's shoes, vintage round head Mary Jane single shoes, spring and autumn new fashion, woven, perforated, breathable, cool shoes.",
-        "cleaned": "The original title with the size interference removed Women s shoes vintage round head Mary Jane single shoes spring and autumn new fashion woven perforated breathable cool shoes",
+        "rawOutput": "The original title (with the size confusion removed): Women's shoes, vintage round head Mary Jane single shoes, spring and autumn new, woven, perforated, breathable, cool shoes.",
+        "cleaned": "The original title with the size confusion removed Women s shoes vintage round head Mary Jane single shoes spring and autumn new woven perforated breathable cool shoes",
         "score": 9,
         "hardPass": false,
-        "count": 151,
+        "count": 141,
         "reasons": [
-          "字数 151 不在 35-55",
+          "字数 141 不在 35-55",
           "缺少主类目: 玛丽珍单鞋",
           "核心属性保留偏少: 0/6",
           "原始输出含标点"
         ],
-        "elapsedMs": 1356
+        "elapsedMs": 776
       },
       {
         "ok": true,
         "rawTitle": "35-43码 大码女鞋方头浅口蝴蝶结玛丽珍单鞋女外穿平底舒适豆豆鞋",
-        "rawOutput": "The original title (with the size information removed): Women's shoes with a pointed toe, a low-cut, butterfly-embellished Mary Jane, flat, comfortable, and chunky.",
-        "cleaned": "The original title with the size information removed Women s shoes with a pointed toe a low cut butterfly embellished Mary Jane flat comfortable and chunky",
+        "rawOutput": "The original title (with the size interference removed): Women's shoes with a pointed toe, shallow toe, butterfly lace, Mary Jane flat shoes, comfortable bean shoes",
+        "cleaned": "The original title with the size interference removed Women s shoes with a pointed toe shallow toe butterfly lace Mary Jane flat shoes comfortable bean shoes",
         "score": 9,
         "hardPass": false,
-        "count": 130,
+        "count": 132,
         "reasons": [
-          "字数 130 不在 35-55",
+          "字数 132 不在 35-55",
           "缺少主类目: 玛丽珍单鞋",
           "核心属性保留偏少: 0/6",
           "原始输出含标点"
         ],
-        "elapsedMs": 1039
+        "elapsedMs": 687
       },
       {
         "ok": true,
         "rawTitle": "35-43码 大码女鞋41夹脚人字拖鞋女夏外穿糖果色简约休闲沙滩凉拖",
-        "rawOutput": "The original title (with the size interference removed): Women's shoes with toe straps, character sandals, summer outdoor wear, candy-colored, simple casual, beach slippers",
-        "cleaned": "The original title with the size interference removed Women s shoes with toe straps character sandals summer outdoor wear candy colored simple casual beach slippers",
+        "rawOutput": "The original title (with the size interference removed): Women's shoes with toe straps, character slippers, summer outdoor shoes, candy-colored, simple, casual, beach slippers",
+        "cleaned": "The original title with the size interference removed Women s shoes with toe straps character slippers summer outdoor shoes candy colored simple casual beach slippers",
         "score": 9,
         "hardPass": false,
-        "count": 140,
+        "count": 142,
         "reasons": [
-          "字数 140 不在 35-55",
+          "字数 142 不在 35-55",
           "缺少主类目: 人字拖鞋",
           "核心属性保留偏少: 0/6",
           "原始输出含标点"
         ],
-        "elapsedMs": 957
+        "elapsedMs": 641
       },
       {
         "ok": true,
         "rawTitle": "35-43码 大码女鞋法式波点高跟鞋2026新款夏季网红细跟一字带凉鞋",
-        "rawOutput": "The original title (with the size information removed): Women's shoes, French wave high heels, 2026 new summer fashion, thin heels, one-line strap, cool shoes",
-        "cleaned": "The original title with the size information removed Women s shoes French wave high heels 2026 new summer fashion thin heels one line strap cool shoes",
+        "rawOutput": "The original title (with the size information removed): Women's shoes, French wave point high heels, 2026 new summer fashion, thin heels, one-line straps, cool shoes",
+        "cleaned": "The original title with the size information removed Women s shoes French wave point high heels 2026 new summer fashion thin heels one line straps cool shoes",
         "score": 0,
         "hardPass": false,
-        "count": 125,
+        "count": 131,
         "reasons": [
-          "字数 125 不在 35-55",
+          "字数 131 不在 35-55",
           "含禁用词或格式: 年份",
           "缺少主类目: 一字带凉鞋",
           "核心属性保留偏少: 0/6",
           "原始输出含标点"
         ],
-        "elapsedMs": 1163
+        "elapsedMs": 668
       },
       {
         "ok": true,
         "rawTitle": "35-43码 大码女鞋编织粗跟凉拖鞋女夏季外穿时尚百搭配裙子凉鞋41",
-        "rawOutput": "The original title (with size confusion removed): Women's shoes, woven, thick heels, casual slippers, summer, outerwear, stylish, versatile, matching dresses, sandals",
-        "cleaned": "The original title with size confusion removed Women s shoes woven thick heels casual slippers summer outerwear stylish versatile matching dresses sandals",
+        "rawOutput": "The original title (with the size information removed): Women's shoes, woven, thick heels, casual slippers, summer, outerwear, stylish, versatile, matching dresses, sandals",
+        "cleaned": "The original title with the size information removed Women s shoes woven thick heels casual slippers summer outerwear stylish versatile matching dresses sandals",
         "score": 9,
         "hardPass": false,
-        "count": 133,
+        "count": 138,
         "reasons": [
-          "字数 133 不在 35-55",
+          "字数 138 不在 35-55",
           "缺少主类目: 凉拖鞋",
           "核心属性保留偏少: 0/6",
           "原始输出含标点"
         ],
-        "elapsedMs": 732
+        "elapsedMs": 680
       },
       {
         "ok": true,
         "rawTitle": "35-43码 大码女鞋复古温柔波点单鞋女平底舒适浅口一脚蹬豆豆鞋53",
-        "rawOutput": "The original title (with the size information removed): Women's shoes, retro, gentle, dotted, flat, comfortable, shallow, one-step, bean-toe shoes",
-        "cleaned": "The original title with the size information removed Women s shoes retro gentle dotted flat comfortable shallow one step bean toe shoes",
+        "rawOutput": "The original title (with the size interference removed): Women's shoes, retro, gentle, dotted, single shoes, women's flat, comfortable, shallow, one-step, bean shoes",
+        "cleaned": "The original title with the size interference removed Women s shoes retro gentle dotted single shoes women s flat comfortable shallow one step bean shoes",
         "score": 9,
         "hardPass": false,
-        "count": 114,
+        "count": 129,
         "reasons": [
-          "字数 114 不在 35-55",
+          "字数 129 不在 35-55",
           "缺少主类目: 豆豆鞋",
           "核心属性保留偏少: 0/7",
           "原始输出含标点"
         ],
-        "elapsedMs": 2638
+        "elapsedMs": 635
       },
       {
         "ok": true,
         "rawTitle": "35-43码 大码女鞋复古编织平底凉拖鞋女夏季新款时尚度假人字拖42",
-        "rawOutput": "The original title (with size information removed): Women's shoes, vintage woven flat sandals, summer new fashion, vacation, character sandals",
-        "cleaned": "The original title with size information removed Women s shoes vintage woven flat sandals summer new fashion vacation character sandals",
+        "rawOutput": "The original title (with the size information removed): Women's shoes, vintage woven flat sandals, summer new fashion, beach, character sandals",
+        "cleaned": "The original title with the size information removed Women s shoes vintage woven flat sandals summer new fashion beach character sandals",
         "score": 9,
         "hardPass": false,
         "count": 116,
@@ -1874,64 +1589,64 @@
           "核心属性保留偏少: 0/6",
           "原始输出含标点"
         ],
-        "elapsedMs": 795
+        "elapsedMs": 568
       },
       {
         "ok": true,
         "rawTitle": "2026新款春秋欧美风性感尖头女单鞋现货跨境大码满钉细跟高跟鞋女",
-        "rawOutput": "The original title (with the size interference removed): 2026 New Spring and Autumn European Fashion Sexy Pointed Toe Single Shoes Full-Price Cross-Border Narrow Heel High Heels for Women",
-        "cleaned": "The original title with the size interference removed 2026 New Spring and Autumn European Fashion Sexy Pointed Toe Single Shoes Full Price Cross Border Narrow Heel High Heels for Women",
+        "rawOutput": "The original title (with the size interference removed): 2026 New Spring and Autumn European Fashion Sexy Pointed Toe Single Shoes, Full Nails, Thin Heel High Heels for Women",
+        "cleaned": "The original title with the size interference removed 2026 New Spring and Autumn European Fashion Sexy Pointed Toe Single Shoes Full Nails Thin Heel High Heels for Women",
         "score": 0,
         "hardPass": false,
-        "count": 155,
+        "count": 142,
         "reasons": [
-          "字数 155 不在 35-55",
+          "字数 142 不在 35-55",
           "含禁用词或格式: 年份",
           "缺少主类目: 高跟鞋",
           "核心属性保留偏少: 0/7",
           "原始输出含标点"
         ],
-        "elapsedMs": 895
+        "elapsedMs": 750
       },
       {
         "ok": true,
         "rawTitle": "欧美跨境大码单鞋女简约复古风春夏季2026新款纯色大码豆豆小皮鞋",
-        "rawOutput": "The original title (with the size confusion removed): European and American cross-border single shoes for women, simple and retro style for spring and summer 2026, new pure color bean shoes",
-        "cleaned": "The original title with the size confusion removed European and American cross border single shoes for women simple and retro style for spring and summer 2026 new pure color bean shoes",
+        "rawOutput": "The original title (with size interference removed): European and American cross-border single shoes for women, simple and retro spring and summer 2026 new pure color bean shoes",
+        "cleaned": "The original title with size interference removed European and American cross border single shoes for women simple and retro spring and summer 2026 new pure color bean shoes",
         "score": 0,
         "hardPass": false,
-        "count": 154,
+        "count": 146,
         "reasons": [
-          "字数 154 不在 35-55",
+          "字数 146 不在 35-55",
           "含禁用词或格式: 年份",
           "缺少主类目: 豆豆小皮鞋",
           "核心属性保留偏少: 0/4",
           "原始输出含标点"
         ],
-        "elapsedMs": 1202
+        "elapsedMs": 613
       },
       {
         "ok": true,
         "rawTitle": "ZA夏季新品2026外贸厚底女鞋圆头水钻饰镂空拼接时尚一字凉拖鞋女",
-        "rawOutput": "The original title (with the size interference removed): ZA summer new 2026 foreign thick bottom women's shoes round head rhinestone decoration carved open splicing fashion single-line sandals women",
-        "cleaned": "The original title with the size interference removed ZA summer new 2026 foreign thick bottom women s shoes round head rhinestone decoration carved open splicing fashion single line sandals women",
+        "rawOutput": "The original title (with the size confusion removed): ZA Summer New 2026 Foreign Thick Bottom Women's Shoes Round Head Water Pearl Decoration Carved Patchwork Fashion Single-String Sandals",
+        "cleaned": "The original title with the size confusion removed ZA Summer New 2026 Foreign Thick Bottom Women s Shoes Round Head Water Pearl Decoration Carved Patchwork Fashion Single String Sandals",
         "score": 0,
         "hardPass": false,
-        "count": 166,
+        "count": 157,
         "reasons": [
-          "字数 166 不在 35-55",
+          "字数 157 不在 35-55",
           "含禁用词或格式: 年份 跨境外贸渠道词",
           "缺少主类目: 一字凉拖鞋",
           "核心属性保留偏少: 0/7",
           "原始输出含标点"
         ],
-        "elapsedMs": 1830
+        "elapsedMs": 728
       },
       {
         "ok": true,
         "rawTitle": "2026夏季跨境金属扣沙滩凉拖鞋人字拖粗跟外贸大码鱼嘴高跟拖鞋女",
-        "rawOutput": "The original title (with the size interference removed): 2026 summer cross-border metal buckle beach sandals human-shaped sandals thick heel foreign trade fish mouth high heels sandals for women",
-        "cleaned": "The original title with the size interference removed 2026 summer cross border metal buckle beach sandals human shaped sandals thick heel foreign trade fish mouth high heels sandals for women",
+        "rawOutput": "The original title (with the size confusion removed): 2026 Summer Cross-border Metal Buckle Beach Slippers Human Character Slippers Thick Heel Foreign Trade Fish Toe High Heel Slippers for Women",
+        "cleaned": "The original title with the size confusion removed 2026 Summer Cross border Metal Buckle Beach Slippers Human Character Slippers Thick Heel Foreign Trade Fish Toe High Heel Slippers for Women",
         "score": 0,
         "hardPass": false,
         "count": 162,
@@ -1942,212 +1657,40 @@
           "核心属性保留偏少: 0/6",
           "原始输出含标点"
         ],
-        "elapsedMs": 1427
+        "elapsedMs": 714
       },
       {
         "ok": true,
         "rawTitle": "欧美跨境直供外贸大码43wish新款女士坡跟鱼嘴厚底铆钉凉鞋",
-        "rawOutput": "The original title (with the size information removed): European and American direct supply of foreign trade wish new women's wedge-toe thick-soled studded sandals",
-        "cleaned": "The original title with the size information removed European and American direct supply of foreign trade wish new women s wedge toe thick soled studded sandals",
-        "score": 0,
+        "rawOutput": "The original title (with the size confusion removed): European and American cross-border direct supply of new women's wedge-toe thick-soled rivet sandals",
+        "cleaned": "The original title with the size confusion removed European and American cross border direct supply of new women s wedge toe thick soled rivet sandals",
+        "score": 9,
         "hardPass": false,
-        "count": 135,
+        "count": 126,
         "reasons": [
-          "字数 135 不在 35-55",
-          "含禁用词或格式: 跨境外贸渠道词",
+          "字数 126 不在 35-55",
           "缺少主类目: 坡跟鱼嘴厚底铆钉凉鞋",
           "核心属性保留偏少: 0/4",
           "原始输出含标点"
         ],
-        "elapsedMs": 1496
+        "elapsedMs": 573
       },
       {
         "ok": true,
         "rawTitle": "跨境外贸大码平底拖鞋女2024年夏季新款欧美流苏沙滩女鞋43码wish",
-        "rawOutput": "The original title (with size confusion removed): Cross-border foreign trade flat sandals for women 2024 summer new European lace beach shoes wish",
-        "cleaned": "The original title with size confusion removed Cross border foreign trade flat sandals for women 2024 summer new European lace beach shoes wish",
+        "rawOutput": "The original title (with the size information removed): Cross-border foreign trade flat sandals for women, 2024 summer new European lace beach shoes",
+        "cleaned": "The original title with the size information removed Cross border foreign trade flat sandals for women 2024 summer new European lace beach shoes",
         "score": 0,
         "hardPass": false,
-        "count": 121,
+        "count": 122,
         "reasons": [
-          "字数 121 不在 35-55",
-          "含禁用词或格式: 年份 跨境外贸渠道词",
+          "字数 122 不在 35-55",
+          "含禁用词或格式: 年份",
           "缺少主类目: 平底拖鞋",
           "核心属性保留偏少: 0/4",
           "原始输出含标点"
         ],
-        "elapsedMs": 704
-      }
-    ],
-    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": [
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋复古圆头玛丽珍单鞋女春秋新款编织镂空透气凉鞋",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 1238
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋方头浅口蝴蝶结玛丽珍单鞋女外穿平底舒适豆豆鞋",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 1308
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋41夹脚人字拖鞋女夏外穿糖果色简约休闲沙滩凉拖",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 1272
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋法式波点高跟鞋2026新款夏季网红细跟一字带凉鞋",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 1691
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋编织粗跟凉拖鞋女夏季外穿时尚百搭配裙子凉鞋41",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 1554
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋复古温柔波点单鞋女平底舒适浅口一脚蹬豆豆鞋53",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 1528
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋复古编织平底凉拖鞋女夏季新款时尚度假人字拖42",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 1379
-      },
-      {
-        "ok": true,
-        "rawTitle": "2026新款春秋欧美风性感尖头女单鞋现货跨境大码满钉细跟高跟鞋女",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 1163
-      },
-      {
-        "ok": true,
-        "rawTitle": "欧美跨境大码单鞋女简约复古风春夏季2026新款纯色大码豆豆小皮鞋",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 1370
-      },
-      {
-        "ok": true,
-        "rawTitle": "ZA夏季新品2026外贸厚底女鞋圆头水钻饰镂空拼接时尚一字凉拖鞋女",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 1013
-      },
-      {
-        "ok": true,
-        "rawTitle": "2026夏季跨境金属扣沙滩凉拖鞋人字拖粗跟外贸大码鱼嘴高跟拖鞋女",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 1637
-      },
-      {
-        "ok": true,
-        "rawTitle": "欧美跨境直供外贸大码43wish新款女士坡跟鱼嘴厚底铆钉凉鞋",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 998
-      },
-      {
-        "ok": true,
-        "rawTitle": "跨境外贸大码平底拖鞋女2024年夏季新款欧美流苏沙滩女鞋43码wish",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 1546
+        "elapsedMs": 573
       }
     ],
     "nvidia/nemotron-3.5-lightning-30b-a3b": [
@@ -2162,7 +1705,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 1700
+        "elapsedMs": 1306
       },
       {
         "ok": true,
@@ -2175,7 +1718,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 963
+        "elapsedMs": 1391
       },
       {
         "ok": true,
@@ -2188,7 +1731,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 1145
+        "elapsedMs": 1224
       },
       {
         "ok": true,
@@ -2201,7 +1744,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 2507
+        "elapsedMs": 1247
       },
       {
         "ok": true,
@@ -2214,7 +1757,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 1243
+        "elapsedMs": 1251
       },
       {
         "ok": true,
@@ -2227,7 +1770,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 976
+        "elapsedMs": 1715
       },
       {
         "ok": true,
@@ -2240,7 +1783,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 968
+        "elapsedMs": 1395
       },
       {
         "ok": true,
@@ -2253,7 +1796,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 933
+        "elapsedMs": 1140
       },
       {
         "ok": true,
@@ -2266,7 +1809,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 1575
+        "elapsedMs": 2183
       },
       {
         "ok": true,
@@ -2279,7 +1822,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 1479
+        "elapsedMs": 1137
       },
       {
         "ok": true,
@@ -2292,7 +1835,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 1370
+        "elapsedMs": 1027
       },
       {
         "ok": true,
@@ -2305,7 +1848,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 1114
+        "elapsedMs": 4044
       },
       {
         "ok": true,
@@ -2318,7 +1861,520 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 1109
+        "elapsedMs": 1179
+      }
+    ],
+    "thinkingmachines/inkling-2-mini": [
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋复古圆头玛丽珍单鞋女春秋新款编织镂空透气凉鞋",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 713
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋方头浅口蝴蝶结玛丽珍单鞋女外穿平底舒适豆豆鞋",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 643
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋41夹脚人字拖鞋女夏外穿糖果色简约休闲沙滩凉拖",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 626
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋法式波点高跟鞋2026新款夏季网红细跟一字带凉鞋",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 717
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋编织粗跟凉拖鞋女夏季外穿时尚百搭配裙子凉鞋41",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 711
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋复古温柔波点单鞋女平底舒适浅口一脚蹬豆豆鞋53",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1118
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋复古编织平底凉拖鞋女夏季新款时尚度假人字拖42",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1050
+      },
+      {
+        "ok": true,
+        "rawTitle": "2026新款春秋欧美风性感尖头女单鞋现货跨境大码满钉细跟高跟鞋女",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1138
+      },
+      {
+        "ok": true,
+        "rawTitle": "欧美跨境大码单鞋女简约复古风春夏季2026新款纯色大码豆豆小皮鞋",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1090
+      },
+      {
+        "ok": true,
+        "rawTitle": "ZA夏季新品2026外贸厚底女鞋圆头水钻饰镂空拼接时尚一字凉拖鞋女",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 987
+      },
+      {
+        "ok": true,
+        "rawTitle": "2026夏季跨境金属扣沙滩凉拖鞋人字拖粗跟外贸大码鱼嘴高跟拖鞋女",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 642
+      },
+      {
+        "ok": true,
+        "rawTitle": "欧美跨境直供外贸大码43wish新款女士坡跟鱼嘴厚底铆钉凉鞋",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 743
+      },
+      {
+        "ok": true,
+        "rawTitle": "跨境外贸大码平底拖鞋女2024年夏季新款欧美流苏沙滩女鞋43码wish",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1768
+      }
+    ],
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": [
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋复古圆头玛丽珍单鞋女春秋新款编织镂空透气凉鞋",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1812
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋方头浅口蝴蝶结玛丽珍单鞋女外穿平底舒适豆豆鞋",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 2193
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋41夹脚人字拖鞋女夏外穿糖果色简约休闲沙滩凉拖",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1437
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋法式波点高跟鞋2026新款夏季网红细跟一字带凉鞋",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1454
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋编织粗跟凉拖鞋女夏季外穿时尚百搭配裙子凉鞋41",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 2015
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋复古温柔波点单鞋女平底舒适浅口一脚蹬豆豆鞋53",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1554
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋复古编织平底凉拖鞋女夏季新款时尚度假人字拖42",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 2029
+      },
+      {
+        "ok": true,
+        "rawTitle": "2026新款春秋欧美风性感尖头女单鞋现货跨境大码满钉细跟高跟鞋女",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 2374
+      },
+      {
+        "ok": true,
+        "rawTitle": "欧美跨境大码单鞋女简约复古风春夏季2026新款纯色大码豆豆小皮鞋",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1688
+      },
+      {
+        "ok": true,
+        "rawTitle": "ZA夏季新品2026外贸厚底女鞋圆头水钻饰镂空拼接时尚一字凉拖鞋女",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1862
+      },
+      {
+        "ok": true,
+        "rawTitle": "2026夏季跨境金属扣沙滩凉拖鞋人字拖粗跟外贸大码鱼嘴高跟拖鞋女",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1974
+      },
+      {
+        "ok": true,
+        "rawTitle": "欧美跨境直供外贸大码43wish新款女士坡跟鱼嘴厚底铆钉凉鞋",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1675
+      },
+      {
+        "ok": true,
+        "rawTitle": "跨境外贸大码平底拖鞋女2024年夏季新款欧美流苏沙滩女鞋43码wish",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 2133
+      }
+    ],
+    "z-ai/glm-5.3-flash": [
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋复古圆头玛丽珍单鞋女春秋新款编织镂空透气凉鞋",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 2165
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋方头浅口蝴蝶结玛丽珍单鞋女外穿平底舒适豆豆鞋",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1510
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋41夹脚人字拖鞋女夏外穿糖果色简约休闲沙滩凉拖",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 2240
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋法式波点高跟鞋2026新款夏季网红细跟一字带凉鞋",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1625
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋编织粗跟凉拖鞋女夏季外穿时尚百搭配裙子凉鞋41",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1370
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋复古温柔波点单鞋女平底舒适浅口一脚蹬豆豆鞋53",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1895
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋复古编织平底凉拖鞋女夏季新款时尚度假人字拖42",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 6443
+      },
+      {
+        "ok": true,
+        "rawTitle": "2026新款春秋欧美风性感尖头女单鞋现货跨境大码满钉细跟高跟鞋女",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1579
+      },
+      {
+        "ok": true,
+        "rawTitle": "欧美跨境大码单鞋女简约复古风春夏季2026新款纯色大码豆豆小皮鞋",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1917
+      },
+      {
+        "ok": true,
+        "rawTitle": "ZA夏季新品2026外贸厚底女鞋圆头水钻饰镂空拼接时尚一字凉拖鞋女",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1693
+      },
+      {
+        "ok": true,
+        "rawTitle": "2026夏季跨境金属扣沙滩凉拖鞋人字拖粗跟外贸大码鱼嘴高跟拖鞋女",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1918
+      },
+      {
+        "ok": true,
+        "rawTitle": "欧美跨境直供外贸大码43wish新款女士坡跟鱼嘴厚底铆钉凉鞋",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 2888
+      },
+      {
+        "ok": true,
+        "rawTitle": "跨境外贸大码平底拖鞋女2024年夏季新款欧美流苏沙滩女鞋43码wish",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 1623
       }
     ],
     "nvidia/nemotron-3-ultra-550b-a55b": [
@@ -2333,7 +2389,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 4122
+        "elapsedMs": 7438
       },
       {
         "ok": true,
@@ -2346,7 +2402,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 12290
+        "elapsedMs": 4384
       },
       {
         "ok": true,
@@ -2359,7 +2415,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 4581
+        "elapsedMs": 5195
       },
       {
         "ok": true,
@@ -2372,7 +2428,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 10999
+        "elapsedMs": 7121
       },
       {
         "ok": true,
@@ -2385,7 +2441,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 5784
+        "elapsedMs": 4590
       },
       {
         "ok": true,
@@ -2398,7 +2454,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 2701
+        "elapsedMs": 6324
       },
       {
         "ok": true,
@@ -2411,7 +2467,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 1665
+        "elapsedMs": 4172
       },
       {
         "ok": true,
@@ -2424,7 +2480,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 3700
+        "elapsedMs": 4644
       },
       {
         "ok": true,
@@ -2437,7 +2493,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 3483
+        "elapsedMs": 3839
       },
       {
         "ok": true,
@@ -2450,7 +2506,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 2031
+        "elapsedMs": 7821
       },
       {
         "ok": true,
@@ -2463,7 +2519,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 2938
+        "elapsedMs": 4334
       },
       {
         "ok": true,
@@ -2476,7 +2532,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 3955
+        "elapsedMs": 2225
       },
       {
         "ok": true,
@@ -2489,7 +2545,237 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 3212
+        "elapsedMs": 5301
+      }
+    ],
+    "minimaxai/minimax-m3.1-flash": [
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋复古圆头玛丽珍单鞋女春秋新款编织镂空透气凉鞋",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 4833
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋方头浅口蝴蝶结玛丽珍单鞋女外穿平底舒适豆豆鞋",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 12633
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋41夹脚人字拖鞋女夏外穿糖果色简约休闲沙滩凉拖",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 6522
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋法式波点高跟鞋2026新款夏季网红细跟一字带凉鞋",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 9384
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋编织粗跟凉拖鞋女夏季外穿时尚百搭配裙子凉鞋41",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 3378
+      },
+      {
+        "ok": false,
+        "rawTitle": "35-43码 大码女鞋复古温柔波点单鞋女平底舒适浅口一脚蹬豆豆鞋53",
+        "error": "HTTP 429: {\"status\":429,\"title\":\"Too Many Requests\"}",
+        "errorCode": "http_429"
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋复古编织平底凉拖鞋女夏季新款时尚度假人字拖42",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 5937
+      },
+      {
+        "ok": true,
+        "rawTitle": "2026新款春秋欧美风性感尖头女单鞋现货跨境大码满钉细跟高跟鞋女",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 4027
+      },
+      {
+        "ok": false,
+        "rawTitle": "欧美跨境大码单鞋女简约复古风春夏季2026新款纯色大码豆豆小皮鞋",
+        "error": "HTTP 429: {\"status\":429,\"title\":\"Too Many Requests\"}",
+        "errorCode": "http_429"
+      },
+      {
+        "ok": false,
+        "rawTitle": "ZA夏季新品2026外贸厚底女鞋圆头水钻饰镂空拼接时尚一字凉拖鞋女",
+        "error": "HTTP 429: {\"status\":429,\"title\":\"Too Many Requests\"}",
+        "errorCode": "http_429"
+      },
+      {
+        "ok": true,
+        "rawTitle": "2026夏季跨境金属扣沙滩凉拖鞋人字拖粗跟外贸大码鱼嘴高跟拖鞋女",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 7197
+      },
+      {
+        "ok": false,
+        "rawTitle": "欧美跨境直供外贸大码43wish新款女士坡跟鱼嘴厚底铆钉凉鞋",
+        "error": "HTTP 429: {\"status\":429,\"title\":\"Too Many Requests\"}",
+        "errorCode": "http_429"
+      },
+      {
+        "ok": false,
+        "rawTitle": "跨境外贸大码平底拖鞋女2024年夏季新款欧美流苏沙滩女鞋43码wish",
+        "error": "HTTP 429: {\"status\":429,\"title\":\"Too Many Requests\"}",
+        "errorCode": "http_429"
+      }
+    ],
+    "mistralai/mistral-large-4-1t-a52b": [
+      {
+        "ok": false,
+        "rawTitle": "35-43码 大码女鞋复古圆头玛丽珍单鞋女春秋新款编织镂空透气凉鞋",
+        "error": "TIMEOUT after 15000ms",
+        "errorCode": "timeout"
+      },
+      {
+        "ok": false,
+        "rawTitle": "35-43码 大码女鞋方头浅口蝴蝶结玛丽珍单鞋女外穿平底舒适豆豆鞋",
+        "error": "TIMEOUT after 15000ms",
+        "errorCode": "timeout"
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋41夹脚人字拖鞋女夏外穿糖果色简约休闲沙滩凉拖",
+        "rawOutput": "",
+        "cleaned": "",
+        "score": 0,
+        "hardPass": false,
+        "count": 0,
+        "reasons": [
+          "空输出"
+        ],
+        "elapsedMs": 14834
+      },
+      {
+        "ok": false,
+        "rawTitle": "35-43码 大码女鞋法式波点高跟鞋2026新款夏季网红细跟一字带凉鞋",
+        "error": "TIMEOUT after 15000ms",
+        "errorCode": "timeout"
+      },
+      {
+        "ok": false,
+        "rawTitle": "35-43码 大码女鞋编织粗跟凉拖鞋女夏季外穿时尚百搭配裙子凉鞋41",
+        "error": "TIMEOUT after 15000ms",
+        "errorCode": "timeout"
+      },
+      {
+        "ok": false,
+        "rawTitle": "35-43码 大码女鞋复古温柔波点单鞋女平底舒适浅口一脚蹬豆豆鞋53",
+        "error": "TIMEOUT after 15000ms",
+        "errorCode": "timeout"
+      },
+      {
+        "ok": false,
+        "skipped": true,
+        "rawTitle": "35-43码 大码女鞋复古编织平底凉拖鞋女夏季新款时尚度假人字拖42",
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
+      },
+      {
+        "ok": false,
+        "skipped": true,
+        "rawTitle": "2026新款春秋欧美风性感尖头女单鞋现货跨境大码满钉细跟高跟鞋女",
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
+      },
+      {
+        "ok": false,
+        "skipped": true,
+        "rawTitle": "欧美跨境大码单鞋女简约复古风春夏季2026新款纯色大码豆豆小皮鞋",
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
+      },
+      {
+        "ok": false,
+        "skipped": true,
+        "rawTitle": "ZA夏季新品2026外贸厚底女鞋圆头水钻饰镂空拼接时尚一字凉拖鞋女",
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
+      },
+      {
+        "ok": false,
+        "skipped": true,
+        "rawTitle": "2026夏季跨境金属扣沙滩凉拖鞋人字拖粗跟外贸大码鱼嘴高跟拖鞋女",
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
+      },
+      {
+        "ok": false,
+        "skipped": true,
+        "rawTitle": "欧美跨境直供外贸大码43wish新款女士坡跟鱼嘴厚底铆钉凉鞋",
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
+      },
+      {
+        "ok": false,
+        "skipped": true,
+        "rawTitle": "跨境外贸大码平底拖鞋女2024年夏季新款欧美流苏沙滩女鞋43码wish",
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
       }
     ],
     "thinkingmachines/inkling-2-small": [
@@ -2504,156 +2790,13 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 7382
+        "elapsedMs": 7340
       },
       {
-        "ok": true,
+        "ok": false,
         "rawTitle": "35-43码 大码女鞋方头浅口蝴蝶结玛丽珍单鞋女外穿平底舒适豆豆鞋",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 11050
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋41夹脚人字拖鞋女夏外穿糖果色简约休闲沙滩凉拖",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 6745
-      },
-      {
-        "ok": false,
-        "rawTitle": "35-43码 大码女鞋法式波点高跟鞋2026新款夏季网红细跟一字带凉鞋",
         "error": "TIMEOUT after 15000ms",
         "errorCode": "timeout"
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋编织粗跟凉拖鞋女夏季外穿时尚百搭配裙子凉鞋41",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 7450
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋复古温柔波点单鞋女平底舒适浅口一脚蹬豆豆鞋53",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 5457
-      },
-      {
-        "ok": false,
-        "rawTitle": "35-43码 大码女鞋复古编织平底凉拖鞋女夏季新款时尚度假人字拖42",
-        "error": "TIMEOUT after 15000ms",
-        "errorCode": "timeout"
-      },
-      {
-        "ok": false,
-        "rawTitle": "2026新款春秋欧美风性感尖头女单鞋现货跨境大码满钉细跟高跟鞋女",
-        "error": "TIMEOUT after 15000ms",
-        "errorCode": "timeout"
-      },
-      {
-        "ok": true,
-        "rawTitle": "欧美跨境大码单鞋女简约复古风春夏季2026新款纯色大码豆豆小皮鞋",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 13071
-      },
-      {
-        "ok": true,
-        "rawTitle": "ZA夏季新品2026外贸厚底女鞋圆头水钻饰镂空拼接时尚一字凉拖鞋女",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 6475
-      },
-      {
-        "ok": true,
-        "rawTitle": "2026夏季跨境金属扣沙滩凉拖鞋人字拖粗跟外贸大码鱼嘴高跟拖鞋女",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 11495
-      },
-      {
-        "ok": true,
-        "rawTitle": "欧美跨境直供外贸大码43wish新款女士坡跟鱼嘴厚底铆钉凉鞋",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 11181
-      },
-      {
-        "ok": false,
-        "rawTitle": "跨境外贸大码平底拖鞋女2024年夏季新款欧美流苏沙滩女鞋43码wish",
-        "error": "TIMEOUT after 15000ms",
-        "errorCode": "timeout"
-      }
-    ],
-    "mistralai/mistral-large-4-1t-a52b": [
-      {
-        "ok": false,
-        "rawTitle": "35-43码 大码女鞋复古圆头玛丽珍单鞋女春秋新款编织镂空透气凉鞋",
-        "error": "TIMEOUT after 15000ms",
-        "errorCode": "timeout"
-      },
-      {
-        "ok": true,
-        "rawTitle": "35-43码 大码女鞋方头浅口蝴蝶结玛丽珍单鞋女外穿平底舒适豆豆鞋",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 8835
       },
       {
         "ok": false,
@@ -2672,7 +2815,7 @@
         "reasons": [
           "空输出"
         ],
-        "elapsedMs": 6325
+        "elapsedMs": 14259
       },
       {
         "ok": false,
@@ -2681,117 +2824,16 @@
         "errorCode": "timeout"
       },
       {
-        "ok": true,
+        "ok": false,
         "rawTitle": "35-43码 大码女鞋复古温柔波点单鞋女平底舒适浅口一脚蹬豆豆鞋53",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 13116
+        "error": "TIMEOUT after 15000ms",
+        "errorCode": "timeout"
       },
       {
-        "ok": true,
+        "ok": false,
         "rawTitle": "35-43码 大码女鞋复古编织平底凉拖鞋女夏季新款时尚度假人字拖42",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 12035
-      },
-      {
-        "ok": false,
-        "rawTitle": "2026新款春秋欧美风性感尖头女单鞋现货跨境大码满钉细跟高跟鞋女",
         "error": "TIMEOUT after 15000ms",
         "errorCode": "timeout"
-      },
-      {
-        "ok": false,
-        "rawTitle": "欧美跨境大码单鞋女简约复古风春夏季2026新款纯色大码豆豆小皮鞋",
-        "error": "TIMEOUT after 15000ms",
-        "errorCode": "timeout"
-      },
-      {
-        "ok": false,
-        "rawTitle": "ZA夏季新品2026外贸厚底女鞋圆头水钻饰镂空拼接时尚一字凉拖鞋女",
-        "error": "TIMEOUT after 15000ms",
-        "errorCode": "timeout"
-      },
-      {
-        "ok": false,
-        "skipped": true,
-        "rawTitle": "2026夏季跨境金属扣沙滩凉拖鞋人字拖粗跟外贸大码鱼嘴高跟拖鞋女",
-        "error": "Skipped after 3 consecutive request failures",
-        "errorCode": "skipped"
-      },
-      {
-        "ok": false,
-        "skipped": true,
-        "rawTitle": "欧美跨境直供外贸大码43wish新款女士坡跟鱼嘴厚底铆钉凉鞋",
-        "error": "Skipped after 3 consecutive request failures",
-        "errorCode": "skipped"
-      },
-      {
-        "ok": false,
-        "skipped": true,
-        "rawTitle": "跨境外贸大码平底拖鞋女2024年夏季新款欧美流苏沙滩女鞋43码wish",
-        "error": "Skipped after 3 consecutive request failures",
-        "errorCode": "skipped"
-      }
-    ],
-    "minimaxai/minimax-m3.1-flash": [
-      {
-        "ok": false,
-        "rawTitle": "35-43码 大码女鞋复古圆头玛丽珍单鞋女春秋新款编织镂空透气凉鞋",
-        "error": "TIMEOUT after 15000ms",
-        "errorCode": "timeout"
-      },
-      {
-        "ok": false,
-        "rawTitle": "35-43码 大码女鞋方头浅口蝴蝶结玛丽珍单鞋女外穿平底舒适豆豆鞋",
-        "error": "TIMEOUT after 15000ms",
-        "errorCode": "timeout"
-      },
-      {
-        "ok": false,
-        "rawTitle": "35-43码 大码女鞋41夹脚人字拖鞋女夏外穿糖果色简约休闲沙滩凉拖",
-        "error": "TIMEOUT after 15000ms",
-        "errorCode": "timeout"
-      },
-      {
-        "ok": false,
-        "skipped": true,
-        "rawTitle": "35-43码 大码女鞋法式波点高跟鞋2026新款夏季网红细跟一字带凉鞋",
-        "error": "Skipped after 3 consecutive request failures",
-        "errorCode": "skipped"
-      },
-      {
-        "ok": false,
-        "skipped": true,
-        "rawTitle": "35-43码 大码女鞋编织粗跟凉拖鞋女夏季外穿时尚百搭配裙子凉鞋41",
-        "error": "Skipped after 3 consecutive request failures",
-        "errorCode": "skipped"
-      },
-      {
-        "ok": false,
-        "skipped": true,
-        "rawTitle": "35-43码 大码女鞋复古温柔波点单鞋女平底舒适浅口一脚蹬豆豆鞋53",
-        "error": "Skipped after 3 consecutive request failures",
-        "errorCode": "skipped"
-      },
-      {
-        "ok": false,
-        "skipped": true,
-        "rawTitle": "35-43码 大码女鞋复古编织平底凉拖鞋女夏季新款时尚度假人字拖42",
-        "error": "Skipped after 3 consecutive request failures",
-        "errorCode": "skipped"
       },
       {
         "ok": false,
@@ -2926,24 +2968,24 @@
         "errorCode": "skipped"
       }
     ],
-    "z-ai/glm-5.3-flash": [
+    "nvidia/nemotron-3.5-bolt-e4b": [
       {
         "ok": false,
         "rawTitle": "35-43码 大码女鞋复古圆头玛丽珍单鞋女春秋新款编织镂空透气凉鞋",
-        "error": "TIMEOUT after 15000ms",
-        "errorCode": "timeout"
+        "error": "HTTP 400: {\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '9fd8dea3-511e-4771-bafb-e6f207d11cc8': DEGRADED function cannot be invoked\"}",
+        "errorCode": "http_400"
       },
       {
         "ok": false,
         "rawTitle": "35-43码 大码女鞋方头浅口蝴蝶结玛丽珍单鞋女外穿平底舒适豆豆鞋",
-        "error": "TIMEOUT after 15000ms",
-        "errorCode": "timeout"
+        "error": "HTTP 400: {\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '9fd8dea3-511e-4771-bafb-e6f207d11cc8': DEGRADED function cannot be invoked\"}",
+        "errorCode": "http_400"
       },
       {
         "ok": false,
         "rawTitle": "35-43码 大码女鞋41夹脚人字拖鞋女夏外穿糖果色简约休闲沙滩凉拖",
-        "error": "TIMEOUT after 15000ms",
-        "errorCode": "timeout"
+        "error": "HTTP 400: {\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '9fd8dea3-511e-4771-bafb-e6f207d11cc8': DEGRADED function cannot be invoked\"}",
+        "errorCode": "http_400"
       },
       {
         "ok": false,
@@ -3286,6 +3328,102 @@
         "errorCode": "skipped"
       }
     ],
+    "nvidia/ising-calibration-1.5-31b": [
+      {
+        "ok": false,
+        "rawTitle": "35-43码 大码女鞋复古圆头玛丽珍单鞋女春秋新款编织镂空透气凉鞋",
+        "error": "TIMEOUT after 15000ms",
+        "errorCode": "timeout"
+      },
+      {
+        "ok": true,
+        "rawTitle": "35-43码 大码女鞋方头浅口蝴蝶结玛丽珍单鞋女外穿平底舒适豆豆鞋",
+        "rawOutput": "女鞋方头浅口蝴蝶结玛丽珍单鞋 平底舒适豆豆鞋 休闲百搭时尚单品",
+        "cleaned": "女鞋方头浅口蝴蝶结玛丽珍单鞋 平底舒适豆豆鞋 休闲百搭时尚单品",
+        "score": 78,
+        "hardPass": false,
+        "count": 29,
+        "reasons": [
+          "字数 29 不在 35-55",
+          "主类目未放最前: 期望 玛丽珍单鞋"
+        ],
+        "elapsedMs": 9617
+      },
+      {
+        "ok": false,
+        "rawTitle": "35-43码 大码女鞋41夹脚人字拖鞋女夏外穿糖果色简约休闲沙滩凉拖",
+        "error": "TIMEOUT after 15000ms",
+        "errorCode": "timeout"
+      },
+      {
+        "ok": false,
+        "rawTitle": "35-43码 大码女鞋法式波点高跟鞋2026新款夏季网红细跟一字带凉鞋",
+        "error": "TIMEOUT after 15000ms",
+        "errorCode": "timeout"
+      },
+      {
+        "ok": false,
+        "rawTitle": "35-43码 大码女鞋编织粗跟凉拖鞋女夏季外穿时尚百搭配裙子凉鞋41",
+        "error": "TIMEOUT after 15000ms",
+        "errorCode": "timeout"
+      },
+      {
+        "ok": false,
+        "skipped": true,
+        "rawTitle": "35-43码 大码女鞋复古温柔波点单鞋女平底舒适浅口一脚蹬豆豆鞋53",
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
+      },
+      {
+        "ok": false,
+        "skipped": true,
+        "rawTitle": "35-43码 大码女鞋复古编织平底凉拖鞋女夏季新款时尚度假人字拖42",
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
+      },
+      {
+        "ok": false,
+        "skipped": true,
+        "rawTitle": "2026新款春秋欧美风性感尖头女单鞋现货跨境大码满钉细跟高跟鞋女",
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
+      },
+      {
+        "ok": false,
+        "skipped": true,
+        "rawTitle": "欧美跨境大码单鞋女简约复古风春夏季2026新款纯色大码豆豆小皮鞋",
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
+      },
+      {
+        "ok": false,
+        "skipped": true,
+        "rawTitle": "ZA夏季新品2026外贸厚底女鞋圆头水钻饰镂空拼接时尚一字凉拖鞋女",
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
+      },
+      {
+        "ok": false,
+        "skipped": true,
+        "rawTitle": "2026夏季跨境金属扣沙滩凉拖鞋人字拖粗跟外贸大码鱼嘴高跟拖鞋女",
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
+      },
+      {
+        "ok": false,
+        "skipped": true,
+        "rawTitle": "欧美跨境直供外贸大码43wish新款女士坡跟鱼嘴厚底铆钉凉鞋",
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
+      },
+      {
+        "ok": false,
+        "skipped": true,
+        "rawTitle": "跨境外贸大码平底拖鞋女2024年夏季新款欧美流苏沙滩女鞋43码wish",
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
+      }
+    ],
     "perplexity-ai/pplx-decider-v1.3": [
       {
         "ok": false,
@@ -3378,17 +3516,10 @@
     ],
     "stepfun-ai/step-5-preview": [
       {
-        "ok": true,
+        "ok": false,
         "rawTitle": "35-43码 大码女鞋复古圆头玛丽珍单鞋女春秋新款编织镂空透气凉鞋",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 9684
+        "error": "TIMEOUT after 15000ms",
+        "errorCode": "timeout"
       },
       {
         "ok": false,
@@ -3397,74 +3528,52 @@
         "errorCode": "timeout"
       },
       {
-        "ok": true,
+        "ok": false,
         "rawTitle": "35-43码 大码女鞋41夹脚人字拖鞋女夏外穿糖果色简约休闲沙滩凉拖",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 13968
+        "error": "TIMEOUT after 15000ms",
+        "errorCode": "timeout"
       },
       {
-        "ok": true,
+        "ok": false,
+        "skipped": true,
         "rawTitle": "35-43码 大码女鞋法式波点高跟鞋2026新款夏季网红细跟一字带凉鞋",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 12765
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
       },
       {
-        "ok": true,
+        "ok": false,
+        "skipped": true,
         "rawTitle": "35-43码 大码女鞋编织粗跟凉拖鞋女夏季外穿时尚百搭配裙子凉鞋41",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 14671
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
       },
       {
-        "ok": true,
+        "ok": false,
+        "skipped": true,
         "rawTitle": "35-43码 大码女鞋复古温柔波点单鞋女平底舒适浅口一脚蹬豆豆鞋53",
-        "rawOutput": "",
-        "cleaned": "",
-        "score": 0,
-        "hardPass": false,
-        "count": 0,
-        "reasons": [
-          "空输出"
-        ],
-        "elapsedMs": 14841
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
       },
       {
         "ok": false,
+        "skipped": true,
         "rawTitle": "35-43码 大码女鞋复古编织平底凉拖鞋女夏季新款时尚度假人字拖42",
-        "error": "TIMEOUT after 15000ms",
-        "errorCode": "timeout"
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
       },
       {
         "ok": false,
+        "skipped": true,
         "rawTitle": "2026新款春秋欧美风性感尖头女单鞋现货跨境大码满钉细跟高跟鞋女",
-        "error": "TIMEOUT after 15000ms",
-        "errorCode": "timeout"
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
       },
       {
         "ok": false,
+        "skipped": true,
         "rawTitle": "欧美跨境大码单鞋女简约复古风春夏季2026新款纯色大码豆豆小皮鞋",
-        "error": "TIMEOUT after 15000ms",
-        "errorCode": "timeout"
+        "error": "Skipped after 3 consecutive request failures",
+        "errorCode": "skipped"
       },
       {
         "ok": false,
