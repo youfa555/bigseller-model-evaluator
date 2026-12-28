@@ -2,75 +2,29 @@
   "schemaVersion": 1,
   "provider": "nvidia",
   "task": "bigseller-title-optimization",
-  "updatedAt": "2026-12-21T08:54:58.390Z",
-  "winner": "thinkingmachines/inkling-2-mini",
+  "updatedAt": "2026-12-28T09:57:01.917Z",
+  "winner": "nvidia/nemotron-3.5-lightning-30b-a3b",
   "aggregation": {
     "runCount": 3,
     "sourceFiles": [
-      "/home/runner/work/bigseller-model-evaluator/bigseller-model-evaluator/bigseller-model-evaluator/out/stable-runs/round-1-20261221-082204-model-ranking.json",
-      "/home/runner/work/bigseller-model-evaluator/bigseller-model-evaluator/bigseller-model-evaluator/out/stable-runs/round-2-20261221-083317-model-ranking.json",
-      "/home/runner/work/bigseller-model-evaluator/bigseller-model-evaluator/bigseller-model-evaluator/out/stable-runs/round-3-20261221-084427-model-ranking.json"
+      "/home/runner/work/bigseller-model-evaluator/bigseller-model-evaluator/bigseller-model-evaluator/out/stable-runs/round-1-20261228-091910-model-ranking.json",
+      "/home/runner/work/bigseller-model-evaluator/bigseller-model-evaluator/bigseller-model-evaluator/out/stable-runs/round-2-20261228-093244-model-ranking.json",
+      "/home/runner/work/bigseller-model-evaluator/bigseller-model-evaluator/bigseller-model-evaluator/out/stable-runs/round-3-20261228-094614-model-ranking.json"
     ],
     "minStableRuntimeEligibleRate": 0.5,
     "sourceUpdatedAt": [
-      "2026-12-21T08:32:17.189Z",
-      "2026-12-21T08:43:26.901Z",
-      "2026-12-21T08:54:58.266Z"
+      "2026-12-28T09:31:44.197Z",
+      "2026-12-28T09:45:14.811Z",
+      "2026-12-28T09:57:01.832Z"
     ]
   },
   "totals": {
     "models": 19,
-    "runtimeEligibleModels": 3,
-    "requestFailures": 126,
-    "timeoutFailures": 72
+    "runtimeEligibleModels": 2,
+    "requestFailures": 148,
+    "timeoutFailures": 94
   },
   "models": [
-    {
-      "id": "thinkingmachines/inkling-2-mini",
-      "finalScore": 14,
-      "avgQuality": 0,
-      "hardPassRate": 0,
-      "successRate": 1,
-      "runtimeEligibleRate": 1,
-      "runtimeEligible": true,
-      "runtimeRejectionReasons": [],
-      "appearances": 3,
-      "runs": [
-        {
-          "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-21T08:32:17.189Z",
-          "finalScore": 10,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 1,
-          "avgLatencyMs": 1427,
-          "maxLatencyMs": 2777,
-          "runtimeEligible": true
-        },
-        {
-          "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-21T08:43:26.901Z",
-          "finalScore": 10,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 1,
-          "avgLatencyMs": 1183,
-          "maxLatencyMs": 1378,
-          "runtimeEligible": true
-        },
-        {
-          "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-21T08:54:58.266Z",
-          "finalScore": 10,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 1,
-          "avgLatencyMs": 2793,
-          "maxLatencyMs": 4469,
-          "runtimeEligible": true
-        }
-      ]
-    },
     {
       "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
       "finalScore": 14,
@@ -84,41 +38,41 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-21T08:32:17.189Z",
+          "sourceUpdatedAt": "2026-12-28T09:31:44.197Z",
           "finalScore": 10,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1864,
-          "maxLatencyMs": 6171,
+          "avgLatencyMs": 1975,
+          "maxLatencyMs": 3333,
           "runtimeEligible": true
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-21T08:43:26.901Z",
+          "sourceUpdatedAt": "2026-12-28T09:45:14.811Z",
           "finalScore": 10,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 2342,
-          "maxLatencyMs": 5663,
+          "avgLatencyMs": 2449,
+          "maxLatencyMs": 4959,
           "runtimeEligible": true
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-21T08:54:58.266Z",
+          "sourceUpdatedAt": "2026-12-28T09:57:01.832Z",
           "finalScore": 10,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1833,
-          "maxLatencyMs": 3812,
+          "avgLatencyMs": 2275,
+          "maxLatencyMs": 6681,
           "runtimeEligible": true
         }
       ]
     },
     {
-      "id": "qwen/qwen4-35b-a3b",
+      "id": "thinkingmachines/inkling-2-mini",
       "finalScore": 14,
       "avgQuality": 0,
       "hardPassRate": 0,
@@ -130,84 +84,87 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-21T08:32:17.189Z",
+          "sourceUpdatedAt": "2026-12-28T09:31:44.197Z",
           "finalScore": 10,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 2201,
-          "maxLatencyMs": 3792,
+          "avgLatencyMs": 1939,
+          "maxLatencyMs": 2909,
           "runtimeEligible": true
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-21T08:43:26.901Z",
-          "finalScore": 10,
-          "avgQuality": 0,
-          "hardPassRate": 0,
-          "successRate": 1,
-          "avgLatencyMs": 2381,
-          "maxLatencyMs": 3682,
-          "runtimeEligible": true
-        },
-        {
-          "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-21T08:54:58.266Z",
+          "sourceUpdatedAt": "2026-12-28T09:45:14.811Z",
           "finalScore": 9,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 3042,
-          "maxLatencyMs": 6976,
+          "avgLatencyMs": 3285,
+          "maxLatencyMs": 4490,
+          "runtimeEligible": true
+        },
+        {
+          "runIndex": 3,
+          "sourceUpdatedAt": "2026-12-28T09:57:01.832Z",
+          "finalScore": 9,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 1,
+          "avgLatencyMs": 3089,
+          "maxLatencyMs": 5587,
           "runtimeEligible": true
         }
       ]
     },
     {
       "id": "poolside/laguna-xs-2.1",
-      "finalScore": 50,
-      "avgQuality": 56,
+      "finalScore": 45,
+      "avgQuality": 58,
       "hardPassRate": 0,
-      "successRate": 1,
-      "runtimeEligibleRate": 0.333,
+      "successRate": 0.282,
+      "runtimeEligibleRate": 0,
       "runtimeEligible": false,
       "runtimeRejectionReasons": [
-        "max latency 13732ms > 8000ms",
-        "runtime eligible rate 0.333 < 0.5"
+        "avg latency 9212ms > 6000ms",
+        "max latency 12741ms > 8000ms",
+        "success rate 0.282 < 0.8",
+        "timeout failure rate 0.410 > 0.1",
+        "runtime eligible rate 0.000 < 0.5"
       ],
       "appearances": 3,
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-21T08:32:17.189Z",
-          "finalScore": 52,
-          "avgQuality": 57,
+          "sourceUpdatedAt": "2026-12-28T09:31:44.197Z",
+          "finalScore": 49,
+          "avgQuality": 59,
           "hardPassRate": 0,
-          "successRate": 1,
-          "avgLatencyMs": 3303,
-          "maxLatencyMs": 13732,
+          "successRate": 0.462,
+          "avgLatencyMs": 8638,
+          "maxLatencyMs": 12741,
           "runtimeEligible": false
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-21T08:43:26.901Z",
-          "finalScore": 51,
-          "avgQuality": 54,
+          "sourceUpdatedAt": "2026-12-28T09:45:14.811Z",
+          "finalScore": 50,
+          "avgQuality": 61,
           "hardPassRate": 0,
-          "successRate": 1,
-          "avgLatencyMs": 1193,
-          "maxLatencyMs": 2732,
-          "runtimeEligible": true
+          "successRate": 0.308,
+          "avgLatencyMs": 10794,
+          "maxLatencyMs": 12272,
+          "runtimeEligible": false
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-21T08:54:58.266Z",
-          "finalScore": 51,
-          "avgQuality": 56,
+          "sourceUpdatedAt": "2026-12-28T09:57:01.832Z",
+          "finalScore": 44,
+          "avgQuality": 54,
           "hardPassRate": 0,
-          "successRate": 1,
-          "avgLatencyMs": 2712,
-          "maxLatencyMs": 10807,
+          "successRate": 0.077,
+          "avgLatencyMs": 8203,
+          "maxLatencyMs": 8203,
           "runtimeEligible": false
         }
       ]
@@ -221,42 +178,93 @@
       "runtimeEligibleRate": 0.667,
       "runtimeEligible": false,
       "runtimeRejectionReasons": [
-        "max latency 12313ms > 8000ms"
+        "max latency 10582ms > 8000ms"
       ],
       "appearances": 3,
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-21T08:32:17.189Z",
+          "sourceUpdatedAt": "2026-12-28T09:31:44.197Z",
           "finalScore": 10,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1813,
-          "maxLatencyMs": 2484,
+          "avgLatencyMs": 2312,
+          "maxLatencyMs": 3053,
           "runtimeEligible": true
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-21T08:43:26.901Z",
+          "sourceUpdatedAt": "2026-12-28T09:45:14.811Z",
           "finalScore": 9,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 2993,
-          "maxLatencyMs": 12313,
+          "avgLatencyMs": 3307,
+          "maxLatencyMs": 10582,
           "runtimeEligible": false
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-21T08:54:58.266Z",
+          "sourceUpdatedAt": "2026-12-28T09:57:01.832Z",
           "finalScore": 10,
           "avgQuality": 0,
           "hardPassRate": 0,
           "successRate": 1,
-          "avgLatencyMs": 1783,
-          "maxLatencyMs": 2350,
+          "avgLatencyMs": 2356,
+          "maxLatencyMs": 3392,
           "runtimeEligible": true
+        }
+      ]
+    },
+    {
+      "id": "qwen/qwen4-35b-a3b",
+      "finalScore": 4,
+      "avgQuality": 0,
+      "hardPassRate": 0,
+      "successRate": 0.333,
+      "runtimeEligibleRate": 0,
+      "runtimeEligible": false,
+      "runtimeRejectionReasons": [
+        "max latency 8321ms > 8000ms",
+        "success rate 0.333 < 0.8",
+        "timeout failure rate 0.154 > 0.1",
+        "runtime eligible rate 0.000 < 0.5"
+      ],
+      "appearances": 3,
+      "runs": [
+        {
+          "runIndex": 1,
+          "sourceUpdatedAt": "2026-12-28T09:31:44.197Z",
+          "finalScore": 9,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 1,
+          "avgLatencyMs": 3329,
+          "maxLatencyMs": 8321,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 2,
+          "sourceUpdatedAt": "2026-12-28T09:45:14.811Z",
+          "finalScore": 0,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0,
+          "avgLatencyMs": 0,
+          "maxLatencyMs": 0,
+          "runtimeEligible": false
+        },
+        {
+          "runIndex": 3,
+          "sourceUpdatedAt": "2026-12-28T09:57:01.832Z",
+          "finalScore": 0,
+          "avgQuality": 0,
+          "hardPassRate": 0,
+          "successRate": 0,
+          "avgLatencyMs": 0,
+          "maxLatencyMs": 0,
+          "runtimeEligible": false
         }
       ]
     },
@@ -279,7 +287,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-21T08:32:17.189Z",
+          "sourceUpdatedAt": "2026-12-28T09:31:44.197Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -290,7 +298,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-21T08:43:26.901Z",
+          "sourceUpdatedAt": "2026-12-28T09:45:14.811Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -301,7 +309,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-21T08:54:58.266Z",
+          "sourceUpdatedAt": "2026-12-28T09:57:01.832Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -331,7 +339,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-21T08:32:17.189Z",
+          "sourceUpdatedAt": "2026-12-28T09:31:44.197Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -342,7 +350,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-21T08:43:26.901Z",
+          "sourceUpdatedAt": "2026-12-28T09:45:14.811Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -353,7 +361,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-21T08:54:58.266Z",
+          "sourceUpdatedAt": "2026-12-28T09:57:01.832Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -383,7 +391,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-21T08:32:17.189Z",
+          "sourceUpdatedAt": "2026-12-28T09:31:44.197Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -394,7 +402,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-21T08:43:26.901Z",
+          "sourceUpdatedAt": "2026-12-28T09:45:14.811Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -405,7 +413,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-21T08:54:58.266Z",
+          "sourceUpdatedAt": "2026-12-28T09:57:01.832Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -434,7 +442,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-21T08:32:17.189Z",
+          "sourceUpdatedAt": "2026-12-28T09:31:44.197Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -445,7 +453,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-21T08:43:26.901Z",
+          "sourceUpdatedAt": "2026-12-28T09:45:14.811Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -456,7 +464,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-21T08:54:58.266Z",
+          "sourceUpdatedAt": "2026-12-28T09:57:01.832Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -486,7 +494,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-21T08:32:17.189Z",
+          "sourceUpdatedAt": "2026-12-28T09:31:44.197Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -497,7 +505,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-21T08:43:26.901Z",
+          "sourceUpdatedAt": "2026-12-28T09:45:14.811Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -508,7 +516,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-21T08:54:58.266Z",
+          "sourceUpdatedAt": "2026-12-28T09:57:01.832Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -537,7 +545,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-21T08:32:17.189Z",
+          "sourceUpdatedAt": "2026-12-28T09:31:44.197Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -548,7 +556,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-21T08:43:26.901Z",
+          "sourceUpdatedAt": "2026-12-28T09:45:14.811Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -559,7 +567,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-21T08:54:58.266Z",
+          "sourceUpdatedAt": "2026-12-28T09:57:01.832Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -588,7 +596,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-21T08:32:17.189Z",
+          "sourceUpdatedAt": "2026-12-28T09:31:44.197Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -599,7 +607,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-21T08:43:26.901Z",
+          "sourceUpdatedAt": "2026-12-28T09:45:14.811Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -610,7 +618,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-21T08:54:58.266Z",
+          "sourceUpdatedAt": "2026-12-28T09:57:01.832Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -639,7 +647,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-21T08:32:17.189Z",
+          "sourceUpdatedAt": "2026-12-28T09:31:44.197Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -650,7 +658,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-21T08:43:26.901Z",
+          "sourceUpdatedAt": "2026-12-28T09:45:14.811Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -661,7 +669,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-21T08:54:58.266Z",
+          "sourceUpdatedAt": "2026-12-28T09:57:01.832Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -691,7 +699,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-21T08:32:17.189Z",
+          "sourceUpdatedAt": "2026-12-28T09:31:44.197Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -702,7 +710,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-21T08:43:26.901Z",
+          "sourceUpdatedAt": "2026-12-28T09:45:14.811Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -713,7 +721,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-21T08:54:58.266Z",
+          "sourceUpdatedAt": "2026-12-28T09:57:01.832Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -743,7 +751,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-21T08:32:17.189Z",
+          "sourceUpdatedAt": "2026-12-28T09:31:44.197Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -754,7 +762,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-21T08:43:26.901Z",
+          "sourceUpdatedAt": "2026-12-28T09:45:14.811Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -765,7 +773,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-21T08:54:58.266Z",
+          "sourceUpdatedAt": "2026-12-28T09:57:01.832Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -794,7 +802,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-21T08:32:17.189Z",
+          "sourceUpdatedAt": "2026-12-28T09:31:44.197Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -805,7 +813,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-21T08:43:26.901Z",
+          "sourceUpdatedAt": "2026-12-28T09:45:14.811Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -816,7 +824,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-21T08:54:58.266Z",
+          "sourceUpdatedAt": "2026-12-28T09:57:01.832Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -845,7 +853,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-21T08:32:17.189Z",
+          "sourceUpdatedAt": "2026-12-28T09:31:44.197Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -856,7 +864,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-21T08:43:26.901Z",
+          "sourceUpdatedAt": "2026-12-28T09:45:14.811Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -867,7 +875,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-21T08:54:58.266Z",
+          "sourceUpdatedAt": "2026-12-28T09:57:01.832Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -897,7 +905,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-21T08:32:17.189Z",
+          "sourceUpdatedAt": "2026-12-28T09:31:44.197Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -908,7 +916,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-21T08:43:26.901Z",
+          "sourceUpdatedAt": "2026-12-28T09:45:14.811Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -919,7 +927,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-21T08:54:58.266Z",
+          "sourceUpdatedAt": "2026-12-28T09:57:01.832Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -949,7 +957,7 @@
       "runs": [
         {
           "runIndex": 1,
-          "sourceUpdatedAt": "2026-12-21T08:32:17.189Z",
+          "sourceUpdatedAt": "2026-12-28T09:31:44.197Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -960,7 +968,7 @@
         },
         {
           "runIndex": 2,
-          "sourceUpdatedAt": "2026-12-21T08:43:26.901Z",
+          "sourceUpdatedAt": "2026-12-28T09:45:14.811Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
@@ -971,7 +979,7 @@
         },
         {
           "runIndex": 3,
-          "sourceUpdatedAt": "2026-12-21T08:54:58.266Z",
+          "sourceUpdatedAt": "2026-12-28T09:57:01.832Z",
           "finalScore": 0,
           "avgQuality": 0,
           "hardPassRate": 0,
